@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { donationService } from '../../services/donationService';
 import { useAuth } from '../../context/AuthContext';
-import { FaHistory, FaHospital, FaCalendarAlt, FaCheckCircle, FaFileAlt } from 'react-icons/fa';
+import { BsClockHistory, BsHospital, BsCalendarFill, BsCheckCircleFill, BsFileEarmarkTextFill } from 'react-icons/bs';
 
 const DonationHistory = () => {
   const [donations, setDonations] = useState([]);
@@ -39,7 +39,7 @@ const DonationHistory = () => {
         </div>
       ) : donations.length === 0 ? (
         <div className="bc-card p-5 bg-white text-center rounded-3 border">
-          <FaHistory className="text-muted mb-3" size={36} />
+          <BsClockHistory className="text-muted mb-3" size={36} />
           <h5 className="fw-bold text-dark">No Donation Records Found</h5>
           <p className="text-muted small mb-0">
             Once you accept a request and complete the donation at the hospital blood bank, your verified record will appear here.
@@ -78,7 +78,7 @@ const DonationHistory = () => {
                     <td><strong>{d.units || 1}</strong> unit(s)</td>
                     <td>
                       <div className="text-dark d-flex align-items-center gap-1">
-                        <FaCalendarAlt className="text-muted" size={11} />
+                        <BsCalendarFill className="text-muted" size={11} />
                         {new Date(d.donationDate).toLocaleDateString()}
                       </div>
                     </td>

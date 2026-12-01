@@ -3,6 +3,7 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 import Navbar from '../components/common/Navbar';
+import PageTransition from '../components/common/PageTransition';
 import { 
   BsSpeedometer2, 
   BsPersonGear, 
@@ -142,7 +143,9 @@ const DashboardLayout = () => {
         {/* Main Dashboard Area */}
         <main className="flex-grow-1 p-3 p-md-4 p-xl-4 bg-light" style={{ minWidth: 0, overflowX: 'hidden' }}>
           <div className="container-fluid px-0 px-xl-2" style={{ maxWidth: '1400px' }}>
-            <Outlet />
+            <PageTransition>
+              <Outlet />
+            </PageTransition>
           </div>
         </main>
       </div>

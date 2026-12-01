@@ -1,13 +1,26 @@
 import React, { useState } from 'react';
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaHeadset } from 'react-icons/fa';
+import { BsTelephoneFill, BsEnvelopeFill, BsGeoAltFill, BsSendFill, BsCheckCircleFill, BsHeadset, BsExclamationCircleFill } from 'react-icons/bs';
+import api from '../../services/api';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', phone: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setErrorMsg('');
+    try {
+      await api.post('/contact', formData);
+      setSubmitted(true);
+      setFormData({ name: '', email: '', subject: '', message: '', phone: '' });
+    } catch (err) {
+      setErrorMsg(err?.response?.data?.message || err?.response?.data?.detail || 'Failed to send message. Please try calling our 24/7 helpline.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -26,7 +39,7 @@ const Contact = () => {
             <div className="bc-card p-4 bg-white h-100 shadow-sm d-flex flex-column gap-4">
               <div className="d-flex align-items-start gap-3">
                 <span className="p-3 bg-danger-subtle text-danger rounded-circle fs-5">
-                  <FaPhoneAlt />
+                  <BsTelephoneFill />
                 </span>
                 <div>
                   <h6 className="fw-bold mb-1">Emergency 24/7 Hotline</h6>
@@ -37,7 +50,7 @@ const Contact = () => {
 
               <div className="d-flex align-items-start gap-3">
                 <span className="p-3 bg-primary-subtle text-primary rounded-circle fs-5">
-                  <FaEnvelope />
+                  <BsEnvelopeFill />
                 </span>
                 <div>
                   <h6 className="fw-bold mb-1">Email Coordinator</h6>
@@ -48,7 +61,7 @@ const Contact = () => {
 
               <div className="d-flex align-items-start gap-3">
                 <span className="p-3 bg-success-subtle text-success rounded-circle fs-5">
-                  <FaMapMarkerAlt />
+                  <BsGeoAltFill />
                 </span>
                 <div>
                   <h6 className="fw-bold mb-1">India Headquarters</h6>
@@ -63,12 +76,28 @@ const Contact = () => {
           <div className="col-lg-7">
             <div className="bc-card p-4 p-lg-5 bg-white shadow-sm">
               <h4 className="fw-bold mb-3">Send a Message</h4>
+
+              {errorMsg && (
+                <div className="alert alert-danger d-flex align-items-center gap-2 py-2.5 small mb-3" role="alert">
+                  <BsExclamationCircleFill size={16} className="flex-shrink-0" />
+                  <div>{errorMsg}</div>
+                </div>
+              )}
+
               {submitted ? (
-                <div className="alert alert-success d-flex align-items-center gap-2 py-3" role="alert">
-                  <FaCheckCircle size={20} />
-                  <div>
-                    <strong>Thank you!</strong> Your message has been received by our on-call coordinator team.
-                  </div>
+                <div className="p-4 bg-success-subtle border border-success-subtle rounded-3 text-center">
+                  <BsCheckCircleFill className="text-success mb-2" size={36} />
+                  <h5 className="fw-bold text-dark mb-1">Message Received!</h5>
+                  <p className="text-secondary small mb-3">
+                    Thank you. Your message has been safely recorded in our database and forwarded to our on-call coordinator team.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-success rounded-pill fw-semibold px-3"
+                    onClick={() => setSubmitted(false)}
+                  >
+                    Send Another Message
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit}>
@@ -95,7 +124,17 @@ const Contact = () => {
                         placeholder="Enter Your Email"
                       />
                     </div>
-                    <div className="col-12">
+                    <div className="col-md-6">
+                      <label className="form-label small fw-bold">Contact Phone (Optional)</label>
+                      <input
+                        type="tel"
+                        className="form-control"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="+91 98765 43210"
+                      />
+                    </div>
+                    <div className="col-md-6">
                       <label className="form-label small fw-bold">Subject</label>
                       <input
                         type="text"
@@ -118,8 +157,21 @@ const Contact = () => {
                       />
                     </div>
                     <div className="col-12">
-                      <button type="submit" className="btn btn-blood fw-bold px-4 d-flex align-items-center gap-2">
-                        <FaPaperPlane size={14} /> Send Message
+                      <button
+                        type="submit"
+                        className="btn btn-blood fw-bold px-4 d-flex align-items-center gap-2"
+                        disabled={loading}
+                      >
+                        {loading ? (
+                          <>
+                            <span className="spinner-border spinner-border-sm" role="status" />
+                            <span>Sending Message...</span>
+                          </>
+                        ) : (
+                          <>
+                            <BsSendFill size={14} /> Send Message
+                          </>
+                        )}
                       </button>
                     </div>
                   </div>

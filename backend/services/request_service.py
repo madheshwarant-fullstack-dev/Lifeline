@@ -45,8 +45,11 @@ def create_blood_request(user_doc: dict, data: dict):
         return None, "Hospital or clinical facility name is required."
 
     city = (data.get("city") or (hospital.get("city") if hospital else "") or "").strip()
-    if not city:
-        return None, "City is required."
+    village = (data.get("village") or "").strip()
+    if not city and village:
+        city = village
+    if not city and not village:
+        return None, "City or Village is required."
 
     raw_lat = data.get("lat") if data.get("lat") is not None else data.get("latitude")
     raw_lng = data.get("lng") if data.get("lng") is not None else data.get("longitude")
@@ -88,6 +91,7 @@ def create_blood_request(user_doc: dict, data: dict):
         "hospitalName": hospital_name,
         "hospitalAddress": (data.get("hospitalAddress") or (hospital.get("address") if hospital else "") or "").strip(),
         "city": city,
+        "village": village,
         "state": (data.get("state") or (hospital.get("state") if hospital else "") or "").strip(),
         "pinCode": (data.get("pinCode") or "").strip(),
         "contactNumber": contact_number,
@@ -234,7 +238,19 @@ def get_blood_requests(filters: dict):
         query["state"] = {"$regex": f"^{state.strip()}$", "$options": "i"}
 
     city = filters.get("city")
-    if city:
+    village = filters.get("village")
+    if village and city:
+        query["$or"] = [
+            {"village": {"$regex": f"^{village.strip()}$", "$options": "i"}},
+            {"city": {"$regex": f"^{city.strip()}$", "$options": "i"}}
+        ]
+    elif village:
+        v_rgx = {"$regex": f"^{village.strip()}$", "$options": "i"}
+        query["$or"] = [
+            {"village": v_rgx},
+            {"city": v_rgx}
+        ]
+    elif city:
         query["city"] = {"$regex": f"^{city.strip()}$", "$options": "i"}
 
     urgency = filters.get("urgency")

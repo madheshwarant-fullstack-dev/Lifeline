@@ -1,19 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  FaUserCheck, 
-  FaShieldAlt, 
-  FaCalendarAlt, 
-  FaHistory, 
-  FaMapMarkerAlt, 
-  FaFileContract, 
-  FaStethoscope, 
-  FaInfoCircle, 
-  FaPaperPlane, 
-  FaTimes,
-  FaCheckCircle,
-  FaExclamationTriangle,
-  FaBan
-} from 'react-icons/fa';
+  BsShieldCheck, 
+  BsCalendarFill, 
+  BsClockHistory, 
+  BsGeoAltFill, 
+  BsFileEarmarkTextFill, 
+  BsClipboard2PulseFill, 
+  BsInfoCircleFill, 
+  BsSendFill, 
+  BsCheckCircleFill,
+  BsExclamationTriangleFill,
+  BsSlashCircleFill
+} from 'react-icons/bs';
 import { donorService } from '../../services/donorService';
 
 const getStatusBadgeClass = (status) => {
@@ -26,10 +24,10 @@ const getStatusBadgeClass = (status) => {
 
 const getStatusIcon = (status) => {
   const s = (status || '').toUpperCase();
-  if (s.includes('VERIFIED')) return <FaCheckCircle className="me-1" />;
-  if (s.includes('REQUIRES') || s.includes('ASSESSMENT')) return <FaExclamationTriangle className="me-1" />;
-  if (s.includes('NOT') || s.includes('REJECTED')) return <FaBan className="me-1" />;
-  return <FaInfoCircle className="me-1" />;
+  if (s.includes('VERIFIED')) return <BsCheckCircleFill className="me-1" />;
+  if (s.includes('REQUIRES') || s.includes('ASSESSMENT')) return <BsExclamationTriangleFill className="me-1" />;
+  if (s.includes('NOT') || s.includes('REJECTED')) return <BsSlashCircleFill className="me-1" />;
+  return <BsInfoCircleFill className="me-1" />;
 };
 
 const DonorMedicalReviewCard = ({
@@ -105,14 +103,14 @@ const DonorMedicalReviewCard = ({
             <h5 className="fw-bold text-dark mb-0">{donorName}</h5>
             {verificationStatus === 'VERIFIED' && (
               <span className="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5 small">
-                <FaShieldAlt className="me-1" size={10} /> Verified Donor
+                <BsShieldCheck className="me-1" size={11} /> Verified Donor
               </span>
             )}
           </div>
           <div className="text-muted small d-flex flex-wrap align-items-center gap-2">
             {(city || state) && (
               <span className="d-inline-flex align-items-center gap-1">
-                <FaMapMarkerAlt className="text-danger" size={11} /> {city}{state ? `, ${state}` : ''}
+                <BsGeoAltFill className="text-danger" size={11} /> {city}{state ? `, ${state}` : ''}
               </span>
             )}
             {distanceKm !== undefined && distanceKm !== null && (
@@ -167,7 +165,7 @@ const DonorMedicalReviewCard = ({
             <div className="row g-2">
               <div className="col-6">
                 <span className="text-secondary d-block" style={{ fontSize: '11px' }}>
-                  <FaCalendarAlt className="me-1 text-danger" /> Last Donation Date:
+                  <BsCalendarFill className="me-1 text-danger" /> Last Donation Date:
                 </span>
                 <strong className="text-dark">
                   {lastDonationDate ? new Date(lastDonationDate).toLocaleDateString() : 'First-time voluntary donor'}
@@ -176,7 +174,7 @@ const DonorMedicalReviewCard = ({
 
               <div className="col-6">
                 <span className="text-secondary d-block" style={{ fontSize: '11px' }}>
-                  <FaHistory className="me-1 text-danger" /> Total Completed Donations:
+                  <BsClockHistory className="me-1 text-danger" /> Total Completed Donations:
                 </span>
                 <strong className="text-dark">
                   {totalDonations} {totalDonations === 1 ? 'donation' : 'donations'}
@@ -185,7 +183,7 @@ const DonorMedicalReviewCard = ({
 
               <div className="col-12 pt-2 border-top">
                 <span className="text-secondary d-block" style={{ fontSize: '11px' }}>
-                  <FaFileContract className="me-1 text-danger" /> Health Declaration Status:
+                  <BsFileEarmarkTextFill className="me-1 text-danger" /> Health Declaration Status:
                 </span>
                 <span className={`badge rounded-pill px-2 py-0.5 mt-1 ${healthDeclarationStatus.includes('Declared') ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-secondary-subtle text-secondary'}`}>
                   {healthDeclarationStatus}
@@ -197,7 +195,7 @@ const DonorMedicalReviewCard = ({
           {/* Privacy & Clinical Protocol Disclaimer */}
           <div className="p-2.5 rounded-3 bg-light border small text-muted mb-3" style={{ fontSize: '0.78rem' }}>
             <div className="d-flex align-items-start gap-1.5">
-              <FaStethoscope className="text-danger flex-shrink-0 mt-0.5" />
+              <BsClipboard2PulseFill className="text-danger flex-shrink-0 mt-0.5" />
               <div>
                 <strong>Clinical Safety Protocol:</strong> Sensitive medical history, current medications, and allergy records are restricted to authorized medical personnel. Final donor fitness is determined in-person at the clinical donation centre.
               </div>
@@ -224,7 +222,7 @@ const DonorMedicalReviewCard = ({
                 className="btn btn-blood btn-sm fw-bold px-3 py-1.5 rounded-pill d-inline-flex align-items-center gap-1.5 shadow-sm"
                 onClick={() => onInvite(review || donorSummary)}
               >
-                <FaPaperPlane size={11} /> Send Emergency Invitation
+                <BsSendFill size={11} /> Send Emergency Invitation
               </button>
             ) : null}
           </div>

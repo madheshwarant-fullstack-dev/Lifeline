@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef } from 'react';
-import { FaExclamationTriangle, FaInfoCircle } from 'react-icons/fa';
+import { BsExclamationTriangleFill, BsInfoCircleFill } from 'react-icons/bs';
 
 /**
  * Accessible native <dialog> confirmation modal following modern web standards:
@@ -75,7 +75,7 @@ const ConfirmDialog = ({
     >
       <form
         method="dialog"
-        className="p-4 bg-white rounded-4"
+        className="p-4 bg-white rounded-4 modal-pop-in"
         onSubmit={(e) => {
           e.preventDefault();
           if (!loading) {
@@ -90,7 +90,7 @@ const ConfirmDialog = ({
             }`}
             style={{ width: 42, height: 42 }}
           >
-            {variant === 'danger' ? <FaExclamationTriangle size={18} /> : <FaInfoCircle size={18} />}
+            {variant === 'danger' ? <BsExclamationTriangleFill size={18} /> : <BsInfoCircleFill size={18} />}
           </div>
           <div>
             <h5 id={titleId} className="fw-bold mb-1">

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { adminService } from '../../services/adminService';
-import { FaChartBar, FaDownload, FaCheckCircle, FaFilePdf, FaPrint } from 'react-icons/fa';
+import AnimatedCounter from '../../components/common/AnimatedCounter';
+import { SkeletonDashboard } from '../../components/common/LoadingSkeleton';
+import { BsBarChartFill, BsDownload, BsCheckCircleFill, BsFileEarmarkPdfFill, BsPrinterFill } from 'react-icons/bs';
 
 const ReportsAnalytics = () => {
   const [report, setReport] = useState(null);
@@ -23,12 +25,7 @@ const ReportsAnalytics = () => {
   }, []);
 
   if (loading) {
-    return (
-      <div className="text-center py-5">
-        <div className="spinner-border text-danger" role="status" />
-        <p className="text-muted small mt-2">Generating analytics report...</p>
-      </div>
-    );
+    return <SkeletonDashboard />;
   }
 
   return (
@@ -45,37 +42,43 @@ const ReportsAnalytics = () => {
           className="btn btn-outline-secondary btn-sm rounded-pill fw-semibold d-flex align-items-center gap-1.5"
           onClick={() => window.print()}
         >
-          <FaPrint size={12} /> Print Report
+          <BsPrinterFill size={12} /> Print Report
         </button>
       </div>
 
       <div className="row g-3 mb-4">
         <div className="col-md-3">
-          <div className="bc-card p-3 bg-white h-100">
+          <div className="bc-card p-3 bg-white h-100 hover-lift-card">
             <small className="text-muted fw-bold d-block">Overall Fulfillment Rate</small>
-            <h2 className="fw-bold text-success mb-0 mt-1">{report?.fulfillmentRate || 0}%</h2>
+            <h2 className="fw-bold text-success mb-0 mt-1">
+              <AnimatedCounter value={report?.fulfillmentRate || 0} />%
+            </h2>
             <small className="text-muted" style={{ fontSize: '11px' }}>Requests fulfilled successfully</small>
           </div>
         </div>
 
         <div className="col-md-3">
-          <div className="bc-card p-3 bg-white h-100">
+          <div className="bc-card p-3 bg-white h-100 hover-lift-card">
             <small className="text-muted fw-bold d-block">Completed Donations</small>
-            <h2 className="fw-bold text-dark mb-0 mt-1">{report?.totalDonations || 0}</h2>
+            <h2 className="fw-bold text-dark mb-0 mt-1">
+              <AnimatedCounter value={report?.totalDonations || 0} />
+            </h2>
             <small className="text-muted" style={{ fontSize: '11px' }}>Verified transfusion logs</small>
           </div>
         </div>
 
         <div className="col-md-3">
-          <div className="bc-card p-3 bg-white h-100">
+          <div className="bc-card p-3 bg-white h-100 hover-lift-card">
             <small className="text-muted fw-bold d-block">Total Requests Handled</small>
-            <h2 className="fw-bold text-dark mb-0 mt-1">{report?.totalRequests || 0}</h2>
+            <h2 className="fw-bold text-dark mb-0 mt-1">
+              <AnimatedCounter value={report?.totalRequests || 0} />
+            </h2>
             <small className="text-muted" style={{ fontSize: '11px' }}>Registered cases</small>
           </div>
         </div>
 
         <div className="col-md-3">
-          <div className="bc-card p-3 bg-white h-100">
+          <div className="bc-card p-3 bg-white h-100 hover-lift-card">
             <small className="text-muted fw-bold d-block">Report Timestamp</small>
             <div className="fw-semibold text-dark mt-2 small">
               {new Date(report?.generatedAt || Date.now()).toLocaleString()}

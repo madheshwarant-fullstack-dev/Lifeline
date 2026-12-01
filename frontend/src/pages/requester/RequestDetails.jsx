@@ -9,6 +9,8 @@ import StatusBadge from '../../components/common/StatusBadge';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
 import StatusTimeline from '../../components/common/StatusTimeline';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
+import { SkeletonDashboard } from '../../components/common/LoadingSkeleton';
+import BloodDrop3D from '../../components/3d/BloodDrop3D';
 import { 
   FaHospital, 
   FaMapMarkerAlt, 
@@ -127,12 +129,7 @@ const RequestDetails = () => {
   };
 
   if (loading) {
-    return (
-      <div className="text-center py-5">
-        <div className="spinner-border text-danger" role="status" />
-        <p className="text-muted small mt-2">Loading blood request and matching donors...</p>
-      </div>
-    );
+    return <SkeletonDashboard />;
   }
 
   if (!requestDoc) {
@@ -200,12 +197,12 @@ const RequestDetails = () => {
       )}
 
       {/* 1. MAIN REQUEST CARD */}
-      <div className={`bc-card p-4 p-lg-5 bg-white mb-4 shadow-sm ${isEmergency ? 'border-2 border-danger' : ''}`}>
+      <div className={`bc-card p-4 p-lg-5 bg-white mb-4 shadow-sm hover-lift-card ${isEmergency ? 'border-2 border-danger' : ''}`}>
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-4 pb-3 border-bottom">
           <div className="d-flex align-items-center gap-3">
-            <span className="blood-badge-pill" style={{ width: '56px', height: '56px', fontSize: '1.4rem' }}>
-              {requestDoc.bloodGroup}
-            </span>
+            <div className="flex-shrink-0" title={`Blood Group ${requestDoc.bloodGroup}`}>
+              <BloodDrop3D size={58} bloodGroup={requestDoc.bloodGroup} interactive={true} />
+            </div>
             <div>
               <div className="d-flex align-items-center gap-2">
                 <h3 className="fw-bold text-dark mb-0">{requestDoc.patientName}</h3>

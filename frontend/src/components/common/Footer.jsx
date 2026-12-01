@@ -114,6 +114,11 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/how-it-works" className="footer-link">
+                  <BsChevronRight className="footer-link-arrow" /> How It Works
+                </Link>
+              </li>
+              <li>
                 <Link to="/hospital-info" className="footer-link">
                   <BsChevronRight className="footer-link-arrow" /> Hospital Info
                 </Link>
@@ -129,12 +134,22 @@ const Footer = () => {
           {/* Column 3: Resources & Blood Compatibility */}
           <div className="col-12 col-md-6 col-lg-3">
             <h6 className="footer-col-title">
-              <span className="text-danger">•</span> Resources & Safety
+              <span className="text-danger">•</span> Resources &amp; Safety
             </h6>
             <ul className="footer-nav-list mb-3">
               <li>
                 <Link to="/blood-groups" className="footer-link">
                   <BsChevronRight className="footer-link-arrow" /> Blood Compatibility
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="footer-link">
+                  <BsChevronRight className="footer-link-arrow" /> FAQ
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="footer-link">
+                  <BsChevronRight className="footer-link-arrow" /> Privacy Policy
                 </Link>
               </li>
               <li>
@@ -151,20 +166,10 @@ const Footer = () => {
                 <button 
                   type="button" 
                   className="footer-link"
-                  onClick={() => setActiveModal('privacy')}
-                  aria-haspopup="dialog"
-                >
-                  <BsChevronRight className="footer-link-arrow" /> Privacy Policy
-                </button>
-              </li>
-              <li>
-                <button 
-                  type="button" 
-                  className="footer-link"
                   onClick={() => setActiveModal('terms')}
                   aria-haspopup="dialog"
                 >
-                  <BsChevronRight className="footer-link-arrow" /> Terms & Conditions
+                  <BsChevronRight className="footer-link-arrow" /> Terms &amp; Conditions
                 </button>
               </li>
             </ul>

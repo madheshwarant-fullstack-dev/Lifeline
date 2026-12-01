@@ -1,20 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FaBroadcastTower,
-  FaCheckCircle,
-  FaExpandArrowsAlt,
-  FaHospital,
-  FaLocationArrow,
-  FaMapMarkedAlt,
-  FaPaperPlane,
-  FaPlusCircle,
-  FaShieldAlt,
-  FaSyncAlt,
-  FaTint,
-  FaUsers,
-  FaStethoscope,
-} from 'react-icons/fa';
+  BsBroadcast,
+  BsCheckCircleFill,
+  BsArrowsAngleExpand,
+  BsHospital,
+  BsGeoAltFill,
+  BsMapFill,
+  BsSendFill,
+  BsPlusCircleFill,
+  BsShieldCheck,
+  BsArrowRepeat,
+  BsDropletFill,
+  BsPeopleFill,
+  BsClipboard2PulseFill,
+} from 'react-icons/bs';
 import { requestService } from '../../services/requestService';
 import { donorService } from '../../services/donorService';
 import { useAuth } from '../../context/AuthContext';
@@ -25,6 +25,7 @@ import DonorMedicalReviewCard from '../../components/donor/DonorMedicalReviewCar
 import StatusBadge from '../../components/common/StatusBadge';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
+import { SkeletonDashboard } from '../../components/common/LoadingSkeleton';
 
 const SEARCH_RADII_KM = [5, 10, 25, 50, 100];
 
@@ -274,6 +275,10 @@ const HospitalDashboard = () => {
   const activeMapLat = selectedRequest?.lat ?? hospitalCoords.lat;
   const activeMapLng = selectedRequest?.lng ?? hospitalCoords.lng;
 
+  if (loadingRequests) {
+    return <SkeletonDashboard />;
+  }
+
   return (
     <div>
       {/* Header */}
@@ -281,14 +286,14 @@ const HospitalDashboard = () => {
         <div>
           <div className="d-flex align-items-center gap-2 mb-1">
             <span className="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1">
-              <FaHospital className="me-1" /> Hospital Command Portal
+              <BsHospital className="me-1" /> Hospital Command Portal
             </span>
             <span
               className={`badge rounded-pill ${
                 wsConnected ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'
               }`}
             >
-              <FaBroadcastTower size={10} className="me-1" />
+              <BsBroadcast size={10} className="me-1" />
               {wsConnected ? 'Live Map Feed Connected' : 'Connecting Live Feed...'}
             </span>
           </div>
@@ -306,24 +311,24 @@ const HospitalDashboard = () => {
               fetchNearbyAndInvites(selectedRequest, radiusKm);
             }}
           >
-            <FaSyncAlt size={12} /> Refresh
+            <BsArrowRepeat size={12} /> Refresh
           </button>
           <Link to="/requests/new" className="btn btn-blood btn-sm d-inline-flex align-items-center gap-2 shadow-sm">
-            <FaPlusCircle /> New Emergency Request
+            <BsPlusCircleFill /> New Emergency Request
           </Link>
         </div>
       </div>
 
       {user?.isVerified === false && (
         <div className="alert alert-warning border-warning small mb-4">
-          <FaShieldAlt className="me-2" />
+          <BsShieldCheck className="me-2" />
           <strong>Verification Pending:</strong> Your hospital account is awaiting administrator verification. Verified status is required to access live donor maps and create emergency requests.
         </div>
       )}
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-2.5 mb-3">
-          <FaCheckCircle className="me-2" /> {feedback}
+          <BsCheckCircleFill className="me-2" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
@@ -336,7 +341,7 @@ const HospitalDashboard = () => {
       )}
 
       {/* Request Selector + Radius Configuration Toolbar */}
-      <div className="bc-card p-3 bg-white mb-4 shadow-sm border">
+      <div className="bc-card p-3 bg-white mb-4 shadow-sm border hover-lift-card">
         <div className="row g-3 align-items-end">
           <div className="col-lg-5">
             <label htmlFor="hospital-active-request-select" className="form-label small fw-bold text-secondary mb-1">
@@ -409,7 +414,7 @@ const HospitalDashboard = () => {
                   className="btn btn-sm btn-outline-danger rounded-pill d-inline-flex align-items-center gap-1"
                   onClick={handleUseBrowserGps}
                 >
-                  <FaLocationArrow size={11} /> Use My GPS
+                  <BsGeoAltFill size={11} /> Use My GPS
                 </button>
               )}
             </div>
@@ -458,10 +463,10 @@ const HospitalDashboard = () => {
       {/* Live Map + Nearest-First Compatible Donors Grid */}
       <div className="row g-4 mb-4">
         <div className="col-lg-7">
-          <div className="bc-card p-3 bg-white h-100 shadow-sm border">
+          <div className="bc-card p-3 bg-white h-100 shadow-sm border hover-lift-card">
             <div className="d-flex justify-content-between align-items-center mb-2">
               <h5 className="fw-bold mb-0 d-flex align-items-center gap-2">
-                <FaMapMarkedAlt className="text-danger" /> Live Donor Tracking Map
+                <BsMapFill className="text-danger" /> Live Donor Tracking Map
               </h5>
               <span className="badge bg-light text-dark border">
                 {nearbyDonors.length} Verified Donor(s) in {radiusKm} km
@@ -494,11 +499,11 @@ const HospitalDashboard = () => {
 
         {/* Nearest-First Compatible Donors & Batch Invite Panel */}
         <div className="col-lg-5">
-          <div className="bc-card p-3 bg-white h-100 shadow-sm border d-flex flex-column">
+          <div className="bc-card p-3 bg-white h-100 shadow-sm border d-flex flex-column hover-lift-card">
             <div className="d-flex justify-content-between align-items-center mb-3">
               <div>
                 <h5 className="fw-bold mb-0 d-flex align-items-center gap-2">
-                  <FaUsers className="text-danger" /> Nearby Compatible Donors
+                  <BsPeopleFill className="text-danger" /> Nearby Compatible Donors
                 </h5>
                 <small className="text-muted">Sorted nearest-first &bull; Verified &amp; fresh GPS only</small>
               </div>
@@ -514,7 +519,7 @@ const HospitalDashboard = () => {
                     })
                   }
                 >
-                  <FaPaperPlane size={11} /> Invite ({selectedDonorIds.length})
+                  <BsSendFill size={11} /> Invite ({selectedDonorIds.length})
                 </button>
               )}
             </div>
@@ -526,7 +531,7 @@ const HospitalDashboard = () => {
               </div>
             ) : nearbyDonors.length === 0 ? (
               <div className="text-center py-5 px-3 bg-light rounded-3 border my-auto">
-                <FaTint className="text-muted mb-2" size={26} />
+                <BsDropletFill className="text-muted mb-2" size={26} />
                 <h6 className="fw-bold text-dark mb-1">No Matching Donors Within {radiusKm} km</h6>
                 <p className="text-muted small mb-3">
                   Compatible donors with active live GPS sharing and valid verification were not found inside this radius.
@@ -537,7 +542,7 @@ const HospitalDashboard = () => {
                     className="btn btn-blood btn-sm d-inline-flex align-items-center gap-2"
                     onClick={() => setRadiusKm(nextLargerRadius)}
                   >
-                    <FaExpandArrowsAlt size={12} /> Expand Radius to {nextLargerRadius} km
+                    <BsArrowsAngleExpand size={12} /> Expand Radius to {nextLargerRadius} km
                   </button>
                 )}
               </div>
@@ -587,7 +592,7 @@ const HospitalDashboard = () => {
                             title="Review Donor Medical Profile"
                             onClick={() => setReviewingDonor(d)}
                           >
-                            <FaStethoscope size={11} className="text-danger" />
+                            <BsClipboard2PulseFill size={11} className="text-danger" />
                           </button>
                           {selectedRequest && (
                             invStatus ? (
@@ -613,7 +618,7 @@ const HospitalDashboard = () => {
                                   })
                                 }
                               >
-                                <FaPaperPlane size={10} className="me-1" /> Invite
+                                <BsSendFill size={10} className="me-1" /> Invite
                               </button>
                             )
                           )}
@@ -713,7 +718,7 @@ const HospitalDashboard = () => {
                             className="btn btn-sm btn-outline-danger py-1 px-2.5 rounded-pill d-inline-flex align-items-center gap-1"
                             onClick={() => setReviewingDonor(inv)}
                           >
-                            <FaStethoscope size={11} /> Review
+                            <BsClipboard2PulseFill size={11} /> Review
                           </button>
                         </td>
                       </tr>

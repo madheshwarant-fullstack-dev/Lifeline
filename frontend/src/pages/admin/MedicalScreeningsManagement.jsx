@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { screeningService } from '../../services/screeningService';
 import StatusBadge from '../../components/common/StatusBadge';
 import { 
-  FaUserMd, 
-  FaCheck, 
-  FaClipboardList, 
-  FaCheckCircle, 
-  FaExclamationTriangle, 
-  FaSearch, 
-  FaHandHoldingMedical 
-} from 'react-icons/fa';
+  BsPersonBadge, 
+  BsCheckLg, 
+  BsCardChecklist, 
+  BsCheckCircleFill, 
+  BsExclamationTriangleFill, 
+  BsSearch, 
+  BsHeartPulseFill 
+} from 'react-icons/bs';
 
 const MedicalScreeningsManagement = () => {
   const [screenings, setScreenings] = useState([]);
@@ -144,14 +144,14 @@ const MedicalScreeningsManagement = () => {
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-3 mb-4 shadow-sm border-0 border-start border-success border-4" role="alert">
-          <FaCheckCircle className="me-2 text-success fs-5" /> {feedback}
+          <BsCheckCircleFill className="me-2 text-success fs-5" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
 
       {errorMsg && (
         <div className="alert alert-danger alert-dismissible fade show small py-3 mb-4 shadow-sm border-0 border-start border-danger border-4" role="alert">
-          <FaExclamationTriangle className="me-2 text-danger fs-5" /> {errorMsg}
+          <BsExclamationTriangleFill className="me-2 text-danger fs-5" /> {errorMsg}
           <button type="button" className="btn-close py-2.5" onClick={() => setErrorMsg('')} />
         </div>
       )}
@@ -159,7 +159,7 @@ const MedicalScreeningsManagement = () => {
       {/* Clinical Guidance Banner */}
       <div className="alert alert-warning border mb-4 shadow-sm small">
         <div className="d-flex align-items-start gap-2">
-          <FaUserMd className="text-warning-emphasis flex-shrink-0 fs-4 mt-0.5" />
+          <BsPersonBadge className="text-warning-emphasis flex-shrink-0 fs-4 mt-0.5" />
           <div>
             <strong className="d-block text-dark">Medical Staff Clinical Assessment Standard</strong>
             The six-month period and reported answers are screening inquiries, not universal automatic disqualifiers. 
@@ -174,7 +174,7 @@ const MedicalScreeningsManagement = () => {
           <div className="col-md-5">
             <div className="input-group input-group-sm">
               <span className="input-group-text bg-light text-muted border-end-0">
-                <FaSearch size={12} />
+                <BsSearch size={12} />
               </span>
               <input
                 type="text"
@@ -219,7 +219,7 @@ const MedicalScreeningsManagement = () => {
         </div>
       ) : filteredScreenings.length === 0 ? (
         <div className="bc-card p-5 bg-white text-center rounded-3 border">
-          <FaClipboardList className="text-muted mb-2" size={32} />
+          <BsCardChecklist className="text-muted mb-2" size={32} />
           <h5 className="fw-bold text-dark mb-1">No Health Screenings Found</h5>
           <p className="text-muted small mb-0">No screening records match the selected status or search term.</p>
         </div>
@@ -267,7 +267,7 @@ const MedicalScreeningsManagement = () => {
                       <td>
                         {s.hasFlaggedAnswers ? (
                           <span className="badge bg-warning text-dark border border-warning d-inline-flex align-items-center gap-1 py-1 px-2">
-                            <FaExclamationTriangle size={10} /> Disclosures Provided
+                            <BsExclamationTriangleFill size={10} /> Disclosures Provided
                           </span>
                         ) : (
                           <span className="badge bg-success-subtle text-success border border-success-subtle py-1 px-2">
@@ -289,7 +289,7 @@ const MedicalScreeningsManagement = () => {
                           className={`btn btn-sm fw-bold px-3 py-1 rounded-pill shadow-sm d-inline-flex align-items-center gap-1 ${isPending ? 'btn-danger' : 'btn-outline-primary'}`}
                           onClick={() => openReviewModal(s)}
                         >
-                          <FaUserMd size={12} /> {isPending ? 'Review & Decide' : 'View Details'}
+                          <BsPersonBadge size={12} /> {isPending ? 'Review & Decide' : 'View Details'}
                         </button>
                       </td>
                     </tr>
@@ -308,7 +308,7 @@ const MedicalScreeningsManagement = () => {
             <div className="modal-content border-0 shadow-lg">
               <div className="modal-header bg-dark text-white py-3">
                 <div className="d-flex align-items-center gap-2">
-                  <FaUserMd className="text-danger fs-5" />
+                  <BsPersonBadge className="text-danger fs-5" />
                   <div>
                     <h5 className="modal-title fw-bold mb-0">Pre-Donation Medical Review</h5>
                     <small className="text-light text-opacity-75">
@@ -341,7 +341,7 @@ const MedicalScreeningsManagement = () => {
                 {/* 5 Questions Responses Section */}
                 <div className="p-3.5 bg-white rounded-3 border mb-4">
                   <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-                    <FaClipboardList className="text-danger" /> Donor Health Screening Answers
+                    <BsCardChecklist className="text-danger" /> Donor Health Screening Answers
                   </h6>
 
                   <div className="d-flex flex-column gap-3 small">
@@ -422,7 +422,7 @@ const MedicalScreeningsManagement = () => {
                   </div>
 
                   <div className="mt-3 text-muted" style={{ fontSize: '11px' }}>
-                    <FaCheckCircle className="text-success me-1" />
+                    <BsCheckCircleFill className="text-success me-1" />
                     Accuracy declaration confirmed by donor upon submission.
                   </div>
                 </div>
@@ -430,7 +430,7 @@ const MedicalScreeningsManagement = () => {
                 {/* Medical Review Decision Form */}
                 <div className="p-4 bg-white rounded-3 border">
                   <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-                    <FaUserMd className="text-primary" /> Record Medical Eligibility Decision
+                    <BsPersonBadge className="text-primary" /> Record Medical Eligibility Decision
                   </h6>
 
                   <form onSubmit={handleSubmitReview}>
@@ -522,7 +522,7 @@ const MedicalScreeningsManagement = () => {
                 {selectedScreening.status === 'APPROVED' && (
                   <div className="p-3.5 bg-success-subtle rounded-3 border border-success-subtle mt-3">
                     <h6 className="fw-bold text-success mb-2 d-flex align-items-center gap-2">
-                      <FaHandHoldingMedical /> Transfusion Conclusion: Confirm Donation Completed
+                      <BsHeartPulseFill /> Transfusion Conclusion: Confirm Donation Completed
                     </h6>
                     <p className="small text-secondary mb-3">
                       When the donor has reported to the hospital and successfully donated the blood units, record completion to generate verified certificates and update platform telemetry.
@@ -534,7 +534,7 @@ const MedicalScreeningsManagement = () => {
                         disabled={confirmingDonation}
                         onClick={() => handleConfirmDonation(selectedScreening.id)}
                       >
-                        <FaCheck size={12} /> {confirmingDonation ? 'Confirming...' : 'Mark Donation as Completed'}
+                        <BsCheckLg size={12} /> {confirmingDonation ? 'Confirming...' : 'Mark Donation as Completed'}
                       </button>
                     </div>
                   </div>

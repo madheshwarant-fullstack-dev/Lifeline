@@ -13,6 +13,7 @@ class UserRegisterSchema(BaseModel):
     dateOfBirth: Optional[str] = ""
     gender: Optional[str] = "Not Specified"
     city: Optional[str] = ""
+    village: Optional[str] = ""
     state: Optional[str] = ""
     address: Optional[str] = ""
     emergencyContact: Optional[str] = ""
@@ -58,7 +59,8 @@ class BloodRequestCreateSchema(BaseModel):
     units: int = Field(default=1, ge=1, le=50)
     hospitalName: str = Field(..., min_length=2)
     hospitalAddress: Optional[str] = ""
-    city: str = Field(..., min_length=2)
+    city: Optional[str] = ""
+    village: Optional[str] = ""
     state: Optional[str] = ""
     pinCode: Optional[str] = ""
     contactPhone: Optional[str] = None
@@ -203,4 +205,14 @@ class DonorMedicalReviewUpdateSchema(BaseModel):
 
 class HospitalVerifySchema(BaseModel):
     isVerified: bool = True
+
+class ContactMessageSchema(BaseModel):
+    name: str = Field(..., min_length=2, max_length=100)
+    email: str = Field(..., min_length=5, max_length=150)
+    subject: str = Field(..., min_length=2, max_length=200)
+    message: str = Field(..., min_length=5, max_length=3000)
+    phone: Optional[str] = None
+
+    model_config = ConfigDict(extra="ignore")
+
 

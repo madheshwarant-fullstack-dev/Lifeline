@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  FaBroadcastTower,
-  FaCheckCircle,
-  FaExpandArrowsAlt,
-  FaMapMarkedAlt,
-  FaPaperPlane,
-  FaSyncAlt,
-  FaStethoscope,
-} from 'react-icons/fa';
+  BsBroadcast,
+  BsCheckCircleFill,
+  BsArrowsAngleExpand,
+  BsGeoAltFill,
+  BsSendFill,
+  BsArrowRepeat,
+  BsClipboard2PulseFill,
+} from 'react-icons/bs';
 import { requestService } from '../../services/requestService';
 import { useWebSocket } from '../../context/WebSocketContext';
 import LiveDonorMap from './LiveDonorMap';
@@ -132,14 +132,14 @@ const RequestLiveRadarPanel = ({ requestDoc }) => {
         <div>
           <div className="d-flex align-items-center gap-2 mb-1">
             <h4 className="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-              <FaMapMarkedAlt className="text-danger" /> Live Geo-Radius Donor Radar
+              <BsGeoAltFill className="text-danger" /> Live Geo-Radius Donor Radar
             </h4>
             <span
               className={`badge rounded-pill ${
                 connected ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'
               }`}
             >
-              <FaBroadcastTower size={10} className="me-1" />
+              <BsBroadcast size={10} className="me-1" />
               {connected ? 'Real-Time Sync' : 'Reconnecting'}
             </span>
           </div>
@@ -168,7 +168,7 @@ const RequestLiveRadarPanel = ({ requestDoc }) => {
             onClick={loadRadar}
             title="Refresh live map"
           >
-            <FaSyncAlt size={12} />
+            <BsArrowRepeat size={12} />
           </button>
           {!['DONATION_COMPLETED', 'CANCELLED', 'CLOSED'].includes(currentStatus) && (
             <button
@@ -176,7 +176,7 @@ const RequestLiveRadarPanel = ({ requestDoc }) => {
               className="btn btn-sm btn-success rounded-pill fw-semibold"
               onClick={() => setStatusConfirm('DONATION_COMPLETED')}
             >
-              <FaCheckCircle size={11} className="me-1" /> Complete Donation
+              <BsCheckCircleFill size={11} className="me-1" /> Complete Donation
             </button>
           )}
         </div>
@@ -239,7 +239,7 @@ const RequestLiveRadarPanel = ({ requestDoc }) => {
                   })
                 }
               >
-                <FaPaperPlane size={10} className="me-1" /> Invite Selected ({selectedIds.length})
+                <BsSendFill size={10} className="me-1" /> Invite Selected ({selectedIds.length})
               </button>
             )}
           </div>
@@ -257,7 +257,7 @@ const RequestLiveRadarPanel = ({ requestDoc }) => {
                   className="btn btn-sm btn-blood"
                   onClick={() => setRadiusKm(nextRadius)}
                 >
-                  <FaExpandArrowsAlt size={11} className="me-1" /> Expand to {nextRadius} km
+                  <BsArrowsAngleExpand size={11} className="me-1" /> Expand to {nextRadius} km
                 </button>
               )}
             </div>
@@ -294,7 +294,7 @@ const RequestLiveRadarPanel = ({ requestDoc }) => {
                         title="Review Donor Medical Clearance"
                         onClick={() => setReviewingDonor(d)}
                       >
-                        <FaStethoscope size={11} className="text-danger" />
+                        <BsClipboard2PulseFill size={11} className="text-danger" />
                       </button>
                       {status ? (
                         <span

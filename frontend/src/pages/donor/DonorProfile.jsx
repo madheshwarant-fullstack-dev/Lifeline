@@ -1,23 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { donorService } from '../../services/donorService';
-import { BLOOD_GROUPS, INDIAN_STATES, DEFAULT_STATE, DEFAULT_CITY, getCitiesByState, getStateForCity } from '../../utils/constants';
+import { BLOOD_GROUPS, INDIAN_STATES, DEFAULT_STATE, DEFAULT_CITY, getCitiesByState, getVillagesByState, getStateForCity } from '../../utils/constants';
 import { 
-  FaUser, 
-  FaMapMarkerAlt, 
-  FaCheckCircle, 
-  FaExclamationCircle, 
-  FaCrosshairs, 
-  FaBell, 
-  FaHistory,
-  FaShieldAlt,
-  FaPlaneDeparture,
-  FaNotesMedical,
-  FaStethoscope,
-  FaFileContract,
-  FaHeartbeat,
-  FaInfoCircle
-} from 'react-icons/fa';
+  BsPersonFill, 
+  BsGeoAltFill, 
+  BsCheckCircleFill, 
+  BsExclamationCircleFill, 
+  BsCrosshair, 
+  BsBellFill, 
+  BsClockHistory,
+  BsShieldCheck,
+  BsAirplaneFill,
+  BsFileEarmarkMedical,
+  BsClipboard2PulseFill,
+  BsFileEarmarkTextFill,
+  BsHeartPulseFill,
+  BsInfoCircleFill
+} from 'react-icons/bs';
 
 const DonorProfile = () => {
   const { user, refreshUser } = useAuth();
@@ -36,6 +36,7 @@ const DonorProfile = () => {
     bloodGroup: donor.bloodGroup || user?.bloodGroup || 'O+',
     state: initialState,
     city: initialCity,
+    village: donor.village || user?.village || '',
     pinCode: donor.pinCode || '',
     address: donor.address || user?.address || '',
     gender: donor.gender || user?.gender || 'Male',
@@ -120,6 +121,7 @@ const DonorProfile = () => {
         bloodGroup: d.bloodGroup || user.bloodGroup || 'O+',
         state: s,
         city: c,
+        village: d.village || user.village || '',
         pinCode: d.pinCode || '',
         address: d.address || user.address || '',
         gender: d.gender || user.gender || 'Male',
@@ -261,23 +263,72 @@ const DonorProfile = () => {
 
       {successMsg && (
         <div className="alert alert-success d-flex align-items-center gap-2 small py-2.5 mb-4 rounded-3 shadow-sm" role="alert">
-          <FaCheckCircle className="flex-shrink-0" />
+          <BsCheckCircleFill className="flex-shrink-0" />
           <div>{successMsg}</div>
         </div>
       )}
 
       {errorMsg && (
         <div className="alert alert-danger d-flex align-items-center gap-2 small py-2.5 mb-4 rounded-3 shadow-sm" role="alert">
-          <FaExclamationCircle className="flex-shrink-0" />
+          <BsExclamationCircleFill className="flex-shrink-0" />
           <div>{errorMsg}</div>
         </div>
       )}
+
+      {/* DONOR IDENTITY HEADER BANNER */}
+      <div className="bc-card p-4 bg-white shadow-xs border rounded-3 mb-4">
+        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+          <div className="d-flex align-items-center gap-3">
+            <div 
+              className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-4 flex-shrink-0 shadow-xs"
+              style={{ width: 64, height: 64, backgroundColor: 'var(--bc-primary)' }}
+            >
+              {formData.name ? formData.name.charAt(0).toUpperCase() : <BsPersonFill />}
+            </div>
+            <div>
+              <div className="d-flex align-items-center gap-2 mb-0.5">
+                <h4 className="fw-bold text-dark mb-0">{formData.name || 'Anonymous Donor'}</h4>
+                <span className={`badge rounded-pill ${donor.verificationStatus === 'VERIFIED' ? 'bg-success text-white' : 'bg-warning-subtle text-warning border border-warning-subtle'}`} style={{ fontSize: '10px' }}>
+                  {donor.verificationStatus === 'VERIFIED' ? 'Verified Donor' : 'Pending Verification'}
+                </span>
+              </div>
+              <div className="d-flex flex-wrap align-items-center gap-2 text-muted small">
+                <span className="d-flex align-items-center gap-1">
+                  <BsGeoAltFill className="text-danger" size={12} /> {formData.city}, {formData.state}
+                </span>
+                <span>&bull;</span>
+                <span>{formData.gender}</span>
+                {donor.totalDonations !== undefined && (
+                  <>
+                    <span>&bull;</span>
+                    <strong className="text-dark">{donor.totalDonations} Completed Transfusion(s)</strong>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="d-flex align-items-center gap-2">
+            <span className="blood-badge-pill" style={{ width: 50, height: 50, fontSize: '1.25rem' }}>
+              {formData.bloodGroup}
+            </span>
+            <div className="text-sm-end">
+              <span className={`badge rounded-pill d-block ${formData.availability ? 'bg-success text-white' : 'bg-secondary text-white'}`} style={{ fontSize: '10px' }}>
+                {formData.availability ? '● Available for Dispatch' : 'Off-Duty'}
+              </span>
+              <small className="text-muted" style={{ fontSize: '11px' }}>
+                {formData.shareLocationForMatching ? 'GPS Sharing Enabled' : 'GPS Sharing Paused'}
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <form onSubmit={handleSubmit}>
         {/* 1. BASIC DONOR INFORMATION */}
         <div className="bc-card p-4 bg-white shadow-sm border rounded-3 mb-4">
           <h5 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2 border-bottom pb-2">
-            <FaUser className="text-danger" /> Basic Information
+            <BsPersonFill className="text-danger" /> Basic Information
           </h5>
 
           <div className="row g-3">
@@ -368,7 +419,7 @@ const DonorProfile = () => {
         <div className="bc-card p-4 bg-white shadow-sm border rounded-3 mb-4">
           <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3 border-bottom pb-2">
             <h5 className="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-              <FaNotesMedical className="text-danger" /> Donor Medical Profile & Health Declaration
+              <BsFileEarmarkMedical className="text-danger" /> Donor Medical Profile & Health Declaration
             </h5>
             <div>
               <span className={`badge rounded-pill px-3 py-1.5 ${
@@ -377,7 +428,7 @@ const DonorProfile = () => {
                 formData.medicalReviewStatus === 'NOT_CLEARED' ? 'bg-danger text-white' :
                 'bg-secondary text-white'
               }`}>
-                <FaStethoscope className="me-1" />
+                <BsClipboard2PulseFill className="me-1" />
                 Medical Clearance: {formData.medicalReviewStatus === 'VERIFIED' ? 'Verified' : formData.medicalReviewStatus === 'REQUIRES_ASSESSMENT' ? 'Requires Assessment' : formData.medicalReviewStatus === 'NOT_CLEARED' ? 'Not Cleared' : 'Pending Review'}
               </span>
             </div>
@@ -385,7 +436,7 @@ const DonorProfile = () => {
 
           <div className="p-3 bg-light rounded-3 border mb-3 small text-muted">
             <div className="d-flex align-items-start gap-2">
-              <FaInfoCircle className="text-danger flex-shrink-0 mt-0.5" />
+              <BsInfoCircleFill className="text-danger flex-shrink-0 mt-0.5" />
               <div>
                 <strong>Medical Privacy Protection:</strong> Sensitive health histories, allergies, and medication details are encrypted and accessible exclusively to authorized clinical personnel at the donation centre.
               </div>
@@ -507,11 +558,11 @@ const DonorProfile = () => {
         {/* 3. HOME LOCATION */}
         <div className="bc-card p-4 bg-white shadow-sm border rounded-3 mb-4">
           <h5 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2 border-bottom pb-2">
-            <FaMapMarkerAlt className="text-danger" /> Home Location
+            <BsGeoAltFill className="text-danger" /> Home Location
           </h5>
 
           <div className="row g-3">
-            <div className="col-md-4">
+            <div className="col-md-3">
               <label className="form-label small fw-bold text-secondary">Home State / UT *</label>
               <select name="state" className="form-select" value={formData.state} onChange={handleStateChange}>
                 {INDIAN_STATES.map(s => (
@@ -520,7 +571,7 @@ const DonorProfile = () => {
               </select>
             </div>
 
-            <div className="col-md-4">
+            <div className="col-md-3">
               <label className="form-label small fw-bold text-secondary">Home City / Town *</label>
               <select name="city" className="form-select" value={formData.city} onChange={handleChange}>
                 {getCitiesByState(formData.state).map(c => (
@@ -529,7 +580,25 @@ const DonorProfile = () => {
               </select>
             </div>
 
-            <div className="col-md-4">
+            <div className="col-md-3">
+              <label className="form-label small fw-bold text-secondary">Village / Gram Panchayat</label>
+              <input
+                type="text"
+                name="village"
+                list="homeVillageList"
+                className="form-control"
+                placeholder="e.g. Sriperumbudur Rural"
+                value={formData.village || ''}
+                onChange={handleChange}
+              />
+              <datalist id="homeVillageList">
+                {getVillagesByState(formData.state).map(v => (
+                  <option key={v} value={v} />
+                ))}
+              </datalist>
+            </div>
+
+            <div className="col-md-3">
               <label className="form-label small fw-bold text-secondary">Home PIN Code</label>
               <input
                 type="text"
@@ -559,7 +628,7 @@ const DonorProfile = () => {
         <div className="bc-card p-4 bg-white shadow-sm border rounded-3 mb-4">
           <div className="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
             <h5 className="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-              <FaPlaneDeparture className="text-danger" /> Temporary / Travelling Donation Location
+              <BsAirplaneFill className="text-danger" /> Temporary / Travelling Donation Location
             </h5>
             <span className="badge bg-light text-dark border">Travel & Relocation</span>
           </div>
@@ -651,7 +720,7 @@ const DonorProfile = () => {
                   onClick={handleDetectGps}
                   disabled={gpsLoading}
                 >
-                  <FaCrosshairs className="text-danger" /> 
+                  <BsCrosshair className="text-danger" /> 
                   {gpsLoading ? 'Detecting coordinates...' : 'Acquire Current GPS Location'}
                 </button>
                 <small className="text-muted">
@@ -661,7 +730,7 @@ const DonorProfile = () => {
 
               {gpsNotice && (
                 <div className="small text-secondary mt-2 p-2 bg-light border rounded">
-                  <FaShieldAlt className="text-danger me-1" /> {gpsNotice}
+                  <BsShieldCheck className="text-danger me-1" /> {gpsNotice}
                 </div>
               )}
             </div>
@@ -671,7 +740,7 @@ const DonorProfile = () => {
         {/* 4. AVAILABILITY & NOTIFICATION CONTROLS */}
         <div className="bc-card p-4 bg-white shadow-sm border rounded-3 mb-4">
           <h5 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2 border-bottom pb-2">
-            <FaBell className="text-danger" /> Availability & Privacy Preferences
+            <BsBellFill className="text-danger" /> Availability & Privacy Preferences
           </h5>
 
           <div className="d-flex flex-column gap-3">
@@ -731,7 +800,7 @@ const DonorProfile = () => {
         {/* 5. VERIFIED DONATION RECORD DISPLAY */}
         <div className="bc-card p-4 bg-white shadow-sm border rounded-3 mb-4">
           <h5 className="fw-bold text-dark mb-2 d-flex align-items-center gap-2">
-            <FaHistory className="text-danger" /> Verified Donation History
+            <BsClockHistory className="text-danger" /> Verified Donation History
           </h5>
           <p className="text-muted small mb-3">
             Donation counts and cooldowns are officially confirmed by hospital staff at collection time.

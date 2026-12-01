@@ -1,11 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { requestService } from '../../services/requestService';
 import LiveDonorMap from '../../components/maps/LiveDonorMap';
-import { BLOOD_GROUPS, INDIAN_STATES, DEFAULT_STATE, DEFAULT_CITY, getCitiesByState, URGENCIES } from '../../utils/constants';
+import { 
+  BLOOD_GROUPS, 
+  INDIAN_STATES, 
+  DEFAULT_STATE, 
+  DEFAULT_CITY, 
+  getCitiesByState, 
+  getVillagesByState, 
+  getVillageCoordinates, 
+  URGENCIES 
+} from '../../utils/constants';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
-import { FaExclamationTriangle, FaExclamationCircle, FaHospital, FaLocationArrow, FaShieldAlt } from 'react-icons/fa';
+import { 
+  BsExclamationTriangleFill, 
+  BsExclamationCircleFill, 
+  BsHospital, 
+  BsGeoAltFill, 
+  BsShieldCheck,
+  BsHouseDoorFill,
+  BsBuildingsFill
+} from 'react-icons/bs';
 
 const CreateBloodRequest = () => {
   const { user } = useAuth();
@@ -17,6 +35,7 @@ const CreateBloodRequest = () => {
   const isVerifiedHospital = isHospital ? (hospitalProfile.isVerified !== false) : true;
 
   const initialBloodGroup = searchParams.get('bloodGroup') || 'O+';
+  const initialUrgency = (searchParams.get('urgency') || 'NORMAL').toUpperCase();
   const defaultHospitalName = isHospital ? (hospitalProfile.hospitalName || user?.name || '') : '';
   const defaultCity = isHospital ? (user?.city || DEFAULT_CITY) : DEFAULT_CITY;
   const defaultState = isHospital ? (user?.state || DEFAULT_STATE) : DEFAULT_STATE;
@@ -32,10 +51,11 @@ const CreateBloodRequest = () => {
     hospitalAddress: isHospital ? (user?.address || '') : '',
     state: defaultState,
     city: defaultCity,
+    village: '',
     pinCode: isHospital ? (hospitalProfile.pinCode || '') : '',
     contactNumber: user?.phone || '',
     requiredDate: tomorrowStr,
-    urgency: 'NORMAL',
+    urgency: initialUrgency,
     additionalMessage: '',
     lat: isHospital && Number.isFinite(Number(user?.lat ?? hospitalProfile?.lat))
       ? Number(user?.lat ?? hospitalProfile?.lat)
@@ -45,6 +65,7 @@ const CreateBloodRequest = () => {
       : '',
     searchRadiusKm: 25
   });
+  const [locationMode, setLocationMode] = useState('CITY');
   const [capturingGps, setCapturingGps] = useState(false);
 
   const handleCaptureGps = () => {
@@ -93,11 +114,39 @@ const CreateBloodRequest = () => {
   const handleStateChange = (e) => {
     const newState = e.target.value;
     const cities = getCitiesByState(newState);
-    setFormData({
-      ...formData,
+    const villages = getVillagesByState(newState);
+    setFormData(prev => ({
+      ...prev,
       state: newState,
-      city: cities[0] || ''
-    });
+      city: cities[0] || '',
+      village: locationMode === 'VILLAGE' && villages[0] ? villages[0] : ''
+    }));
+  };
+
+  const handleVillageSelect = (villageName) => {
+    const coords = getVillageCoordinates(villageName);
+    setFormData(prev => ({
+      ...prev,
+      village: villageName,
+      city: prev.city || villageName,
+      ...(coords ? { lat: coords.lat, lng: coords.lng } : {})
+    }));
+  };
+
+  const handleSwitchLocationMode = (mode) => {
+    setLocationMode(mode);
+    if (mode === 'CITY') {
+      setFormData(prev => ({ ...prev, village: '' }));
+    } else {
+      const villages = getVillagesByState(formData.state);
+      const defaultVillage = villages[0] || '';
+      const coords = getVillageCoordinates(defaultVillage);
+      setFormData(prev => ({
+        ...prev,
+        village: defaultVillage,
+        ...(coords ? { lat: coords.lat, lng: coords.lng } : {})
+      }));
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -116,6 +165,16 @@ const CreateBloodRequest = () => {
       return;
     }
 
+    if (locationMode === 'CITY' && !formData.city.trim()) {
+      setError('City selection is required.');
+      return;
+    }
+
+    if (locationMode === 'VILLAGE' && !formData.village.trim()) {
+      setError('Village / Gram Panchayat name is required.');
+      return;
+    }
+
     if (formData.requiredDate < todayStr) {
       setError('Required date cannot be in the past.');
       return;
@@ -131,6 +190,7 @@ const CreateBloodRequest = () => {
     try {
       const payload = {
         ...formData,
+        city: formData.city || formData.village,
         unitsRequired: units,
         searchRadiusKm: Number(formData.searchRadiusKm) || 25,
       };
@@ -165,7 +225,13 @@ const CreateBloodRequest = () => {
   const isEmergency = formData.urgency === 'EMERGENCY';
 
   return (
-    <div className="container-fluid p-0" style={{ maxWidth: '850px' }}>
+    <motion.div 
+      className="container-fluid p-0" 
+      style={{ maxWidth: '850px' }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+    >
       <div className="mb-4 pb-2 border-bottom">
         <h2 className="fw-bold mb-1 text-dark">
           {isHospital ? 'Create Hospital Blood Request' : 'Create Blood Request'}
@@ -177,7 +243,7 @@ const CreateBloodRequest = () => {
 
       {isHospital && !isVerifiedHospital && (
         <div className="alert alert-warning d-flex align-items-center gap-2 p-3 mb-4 rounded-3 border-2 border-warning shadow-sm">
-          <FaShieldAlt size={22} className="text-warning flex-shrink-0" />
+          <BsShieldCheck size={22} className="text-warning flex-shrink-0" />
           <div>
             <strong className="d-block">HOSPITAL VERIFICATION PENDING</strong>
             <small>
@@ -188,8 +254,8 @@ const CreateBloodRequest = () => {
       )}
 
       {isEmergency && (
-        <div className="alert alert-danger d-flex align-items-center gap-2 p-3 mb-4 rounded-3 border-2 border-danger shadow-sm">
-          <FaExclamationTriangle size={24} className="text-danger flex-shrink-0" />
+        <div className="alert alert-danger d-flex align-items-center gap-2 p-3 mb-4 rounded-3 border-2 border-danger shadow-sm urgent-pulse-indicator">
+          <BsExclamationTriangleFill size={24} className="text-danger flex-shrink-0" />
           <div>
             <strong className="d-block">CRITICAL EMERGENCY BROADCAST ACTIVATED</strong>
             <small>
@@ -201,12 +267,12 @@ const CreateBloodRequest = () => {
 
       {error && (
         <div className="alert alert-danger d-flex align-items-center gap-2 small py-2.5 mb-4 rounded-3" role="alert">
-          <FaExclamationCircle className="flex-shrink-0" />
+          <BsExclamationCircleFill className="flex-shrink-0" />
           <div>{error}</div>
         </div>
       )}
 
-      <div className={`bc-card p-4 p-md-5 bg-white shadow-sm border rounded-3 ${isEmergency ? 'border-danger' : ''}`}>
+      <div className={`bc-card p-4 p-md-5 bg-white shadow-sm border rounded-3 transition-all hover-lift-card ${isEmergency ? 'emergency-card-glow' : ''}`}>
         <form onSubmit={handleSubmit}>
           {/* Urgency Selection Header */}
           <div className="mb-4">
@@ -219,10 +285,10 @@ const CreateBloodRequest = () => {
                   <div key={u.value} className="col-6 col-md-3">
                     <button
                       type="button"
-                      className={`btn w-100 py-2 small fw-bold border ${isSelected ? (isUrgEmerg ? 'btn-danger shadow-sm' : 'btn-dark text-white') : 'btn-light text-secondary'}`}
+                      className={`btn w-100 py-2 small fw-bold border hover-lift transition-all ${isSelected ? (isUrgEmerg ? 'btn-danger shadow-sm' : 'btn-dark text-white') : 'btn-light text-secondary'}`}
                       onClick={() => setFormData({ ...formData, urgency: u.value })}
                     >
-                      {isUrgEmerg && <FaExclamationTriangle className="me-1" />}
+                      {isUrgEmerg && <BsExclamationTriangleFill className="me-1" />}
                       {u.label}
                     </button>
                   </div>
@@ -315,14 +381,56 @@ const CreateBloodRequest = () => {
               </select>
             </div>
 
-            {/* City */}
+            {/* City vs Village Location Switcher */}
             <div className="col-md-4">
-              <label className="form-label small fw-bold text-secondary">City *</label>
-              <select name="city" className="form-select" value={formData.city} onChange={handleChange}>
-                {getCitiesByState(formData.state).map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
+              <div className="d-flex justify-content-between align-items-center mb-1">
+                <label className="form-label small fw-bold text-secondary mb-0">
+                  {locationMode === 'CITY' ? 'City / Urban Center *' : 'Village / Gram Panchayat *'}
+                </label>
+                <div className="btn-group btn-group-sm" role="group">
+                  <button
+                    type="button"
+                    className={`btn btn-xs py-0 px-2 fw-semibold ${locationMode === 'CITY' ? 'btn-danger' : 'btn-outline-secondary'}`}
+                    style={{ fontSize: '10px' }}
+                    onClick={() => handleSwitchLocationMode('CITY')}
+                  >
+                    <BsBuildingsFill className="me-1" /> City
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn btn-xs py-0 px-2 fw-semibold ${locationMode === 'VILLAGE' ? 'btn-danger' : 'btn-outline-secondary'}`}
+                    style={{ fontSize: '10px' }}
+                    onClick={() => handleSwitchLocationMode('VILLAGE')}
+                  >
+                    <BsHouseDoorFill className="me-1" /> Village
+                  </button>
+                </div>
+              </div>
+
+              {locationMode === 'CITY' ? (
+                <select name="city" className="form-select" value={formData.city} onChange={handleChange}>
+                  {getCitiesByState(formData.state).map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              ) : (
+                <>
+                  <input
+                    type="text"
+                    name="village"
+                    list="requestVillageOptions"
+                    className="form-control"
+                    placeholder="Type or select village..."
+                    value={formData.village}
+                    onChange={(e) => handleVillageSelect(e.target.value)}
+                  />
+                  <datalist id="requestVillageOptions">
+                    {getVillagesByState(formData.state).map((v) => (
+                      <option key={v} value={v} />
+                    ))}
+                  </datalist>
+                </>
+              )}
             </div>
 
             {/* PIN Code */}
@@ -337,6 +445,31 @@ const CreateBloodRequest = () => {
                 onChange={handleChange}
               />
             </div>
+
+            {/* Quick-switch village chips when in Village mode */}
+            {locationMode === 'VILLAGE' && (
+              <div className="col-12 mt-1">
+                <div className="p-2 bg-light rounded-2 border">
+                  <div className="d-flex align-items-center gap-1 mb-1 text-muted" style={{ fontSize: '11px' }}>
+                    <BsHouseDoorFill className="text-danger" />
+                    <strong>Quick Switch Villages in {formData.state}:</strong>
+                  </div>
+                  <div className="d-flex flex-wrap gap-1">
+                    {getVillagesByState(formData.state).slice(0, 10).map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className={`btn btn-xs rounded-pill px-2 py-0.5 ${formData.village === v ? 'btn-danger text-white' : 'btn-outline-secondary'}`}
+                        style={{ fontSize: '11px' }}
+                        onClick={() => handleVillageSelect(v)}
+                      >
+                        🏡 {v}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Hospital Address */}
             <div className="col-md-6">
@@ -396,7 +529,7 @@ const CreateBloodRequest = () => {
                     disabled={capturingGps}
                     onClick={handleCaptureGps}
                   >
-                    <FaLocationArrow size={11} />
+                    <BsGeoAltFill size={11} />
                     {capturingGps ? 'Locating GPS...' : 'Capture Hospital GPS'}
                   </button>
                 </div>
@@ -474,7 +607,7 @@ const CreateBloodRequest = () => {
           <DisclaimerAlert />
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

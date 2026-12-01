@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { FaBell, FaCheckCircle, FaExclamationCircle, FaTimes } from 'react-icons/fa';
+import { BsBellFill, BsCheckCircleFill, BsExclamationCircleFill, BsXLg } from 'react-icons/bs';
 import { useAuth } from './AuthContext';
 
 const WebSocketContext = createContext(null);
@@ -263,22 +263,22 @@ export const WebSocketProvider = ({ children }) => {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`lifeline-toast-card shadow-lg border-start border-4 ${
+            className={`lifeline-toast-card shadow-sm border ${
               toast.tone === 'danger'
-                ? 'border-danger'
+                ? 'border-danger-subtle card-red-soft'
                 : toast.tone === 'success'
-                ? 'border-success'
-                : 'border-primary'
+                ? 'border-success-subtle'
+                : 'border-primary-subtle'
             }`}
           >
             <div className="d-flex align-items-start gap-2">
               <div className="pt-1 flex-shrink-0">
                 {toast.tone === 'danger' ? (
-                  <FaExclamationCircle className="text-danger" />
+                  <BsExclamationCircleFill className="text-danger" />
                 ) : toast.tone === 'success' ? (
-                  <FaCheckCircle className="text-success" />
+                  <BsCheckCircleFill className="text-success" />
                 ) : (
-                  <FaBell className="text-primary" />
+                  <BsBellFill className="text-primary" />
                 )}
               </div>
               <div className="flex-grow-1 min-w-0">
@@ -291,7 +291,7 @@ export const WebSocketProvider = ({ children }) => {
                 aria-label={`Dismiss ${toast.title}`}
                 onClick={() => dismissToast(toast.id)}
               >
-                <FaTimes size={13} />
+                <BsXLg size={13} />
               </button>
             </div>
           </div>

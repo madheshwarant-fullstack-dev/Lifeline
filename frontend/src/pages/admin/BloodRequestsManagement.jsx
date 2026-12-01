@@ -7,7 +7,7 @@ import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { BLOOD_GROUPS, INDIAN_STATES, URGENCIES, REQUEST_STATUSES } from '../../utils/constants';
 import StatusBadge from '../../components/common/StatusBadge';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
-import { FaTrash, FaEye, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
+import { BsTrashFill, BsEyeFill, BsCheckCircleFill, BsExclamationCircleFill } from 'react-icons/bs';
 
 const BloodRequestsManagement = () => {
   const { subscribe } = useWebSocket();
@@ -123,14 +123,14 @@ const BloodRequestsManagement = () => {
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaCheckCircle className="me-2" /> {feedback}
+          <BsCheckCircleFill className="me-2" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
 
       {errorMsg && (
         <div className="alert alert-danger alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaExclamationCircle className="me-2" /> {errorMsg}
+          <BsExclamationCircleFill className="me-2" /> {errorMsg}
           <button type="button" className="btn-close py-2.5" onClick={() => setErrorMsg('')} />
         </div>
       )}
@@ -278,7 +278,7 @@ const BloodRequestsManagement = () => {
                     <td className="text-end">
                       <div className="d-inline-flex gap-1.5">
                         <Link to={`/requests/${r.id}`} className="btn btn-xs btn-sm btn-outline-primary p-1.5" title="View Details & Matches">
-                          <FaEye size={12} />
+                          <BsEyeFill size={12} />
                         </Link>
                         <button
                           type="button"
@@ -286,7 +286,7 @@ const BloodRequestsManagement = () => {
                           title="Delete Request"
                           onClick={() => handleDelete(r.id)}
                         >
-                          <FaTrash size={12} />
+                          <BsTrashFill size={12} />
                         </button>
                       </div>
                     </td>

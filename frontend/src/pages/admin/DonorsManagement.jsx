@@ -3,7 +3,18 @@ import { adminService } from '../../services/adminService';
 import { donorService } from '../../services/donorService';
 import { useWebSocket } from '../../context/WebSocketContext';
 import { BLOOD_GROUPS, INDIAN_STATES, getCitiesByState } from '../../utils/constants';
-import { FaBroadcastTower, FaCheck, FaTimes, FaClock, FaCheckCircle, FaExclamationCircle, FaNotesMedical, FaStethoscope, FaUserShield, FaWeight } from 'react-icons/fa';
+import { 
+  BsBroadcast, 
+  BsCheckLg, 
+  BsXLg, 
+  BsClockHistory, 
+  BsCheckCircleFill, 
+  BsExclamationCircleFill, 
+  BsFileEarmarkMedical, 
+  BsClipboard2PulseFill, 
+  BsShieldCheck, 
+  BsHeartPulseFill 
+} from 'react-icons/bs';
 
 const DonorsManagement = () => {
   const { subscribe } = useWebSocket();
@@ -144,14 +155,14 @@ const DonorsManagement = () => {
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaCheckCircle className="me-2" /> {feedback}
+          <BsCheckCircleFill className="me-2" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
 
       {errorMsg && (
         <div className="alert alert-danger alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaExclamationCircle className="me-2" /> {errorMsg}
+          <BsExclamationCircleFill className="me-2" /> {errorMsg}
           <button type="button" className="btn-close py-2.5" onClick={() => setErrorMsg('')} />
         </div>
       )}
@@ -286,7 +297,7 @@ const DonorsManagement = () => {
                       {d.locationSharingEnabled && (
                         <div className="mt-1">
                           <span className="badge bg-info-subtle text-info border border-info-subtle" style={{ fontSize: '10px' }}>
-                            <FaBroadcastTower size={9} className="me-1" /> Live GPS
+                            <BsBroadcast size={9} className="me-1" /> Live GPS
                           </span>
                         </div>
                       )}
@@ -298,7 +309,7 @@ const DonorsManagement = () => {
                     <td>
                       {d.medicalReviewStatus === 'VERIFIED' ? (
                         <span className="badge bg-success-subtle text-success border border-success-subtle">
-                          <FaCheck size={9} className="me-1" /> Cleared
+                          <BsCheckLg size={9} className="me-1" /> Cleared
                         </span>
                       ) : d.medicalReviewStatus === 'REQUIRES_ASSESSMENT' ? (
                         <span className="badge bg-info-subtle text-info border border-info-subtle">
@@ -345,7 +356,7 @@ const DonorsManagement = () => {
                           onClick={() => openMedicalReview(d)}
                           title="View Clinical Profile & Medical Clearance"
                         >
-                          <FaNotesMedical size={11} /> Review
+                          <BsFileEarmarkMedical size={11} /> Review
                         </button>
                         <button
                           type="button"
@@ -353,7 +364,7 @@ const DonorsManagement = () => {
                           onClick={() => handleVerify(d.id, 'VERIFIED')}
                           title="Verify Donor"
                         >
-                          <FaCheck size={10} />
+                          <BsCheckLg size={10} />
                         </button>
                         <button
                           type="button"
@@ -361,7 +372,7 @@ const DonorsManagement = () => {
                           onClick={() => handleVerify(d.id, 'PENDING')}
                           title="Mark Pending"
                         >
-                          <FaClock size={10} />
+                          <BsClockHistory size={10} />
                         </button>
                         <button
                           type="button"
@@ -369,7 +380,7 @@ const DonorsManagement = () => {
                           onClick={() => handleVerify(d.id, 'REJECTED')}
                           title="Reject Donor"
                         >
-                          <FaTimes size={10} />
+                          <BsXLg size={10} />
                         </button>
                       </div>
                     </td>
@@ -431,7 +442,7 @@ const DonorsManagement = () => {
               <div className="modal-header text-white" style={{ background: 'linear-gradient(135deg, #991b1b 0%, #dc2626 100%)' }}>
                 <div className="d-flex align-items-center gap-2">
                   <div className="bg-white text-danger rounded-circle p-2 d-flex align-items-center justify-content-center shadow-sm" style={{ width: '38px', height: '38px' }}>
-                    <FaStethoscope size={18} />
+                    <BsClipboard2PulseFill size={18} />
                   </div>
                   <div>
                     <h5 className="modal-title fw-bold mb-0">Donor Clinical Medical Review</h5>
@@ -458,7 +469,7 @@ const DonorsManagement = () => {
                 ) : (
                   <>
                     <div className="alert alert-info border-info-subtle py-2 px-3 small d-flex align-items-center gap-2 mb-3">
-                      <FaUserShield className="text-info flex-shrink-0" size={16} />
+                      <BsShieldCheck className="text-info flex-shrink-0" size={16} />
                       <div>
                         <strong>Confidential Clinical Access:</strong> Full medical profile details are restricted to authorized medical officers and administrators for donation safety verification.
                       </div>
@@ -468,7 +479,7 @@ const DonorsManagement = () => {
                     <div className="card border-0 shadow-sm rounded-3 mb-3">
                       <div className="card-body p-3">
                         <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-                          <FaWeight className="text-danger" /> Physical Vitals &amp; Donation Activity
+                          <BsHeartPulseFill className="text-danger" /> Physical Vitals &amp; Donation Activity
                         </h6>
                         <div className="row g-3 text-center">
                           <div className="col-6 col-md-3">
@@ -511,7 +522,7 @@ const DonorsManagement = () => {
                     <div className="card border-0 shadow-sm rounded-3 mb-3">
                       <div className="card-body p-3">
                         <h6 className="fw-bold text-dark mb-2 d-flex align-items-center gap-2">
-                          <FaNotesMedical className="text-primary" /> Self-Reported Clinical History
+                          <BsFileEarmarkMedical className="text-primary" /> Self-Reported Clinical History
                         </h6>
                         <div className="row g-3 small">
                           <div className="col-md-6">
@@ -549,7 +560,7 @@ const DonorsManagement = () => {
                         </div>
 
                         {medicalReviewData?.authorizedClinicalDetails?.reviewedBy && (
-                          <div className="mt-3 p-2 border-start border-3 border-secondary bg-white small text-muted">
+                          <div className="mt-3 p-2.5 rounded-2 border bg-light small text-muted">
                             <strong>Previous Review:</strong> Evaluated by {medicalReviewData.authorizedClinicalDetails.reviewedBy} on{' '}
                             {medicalReviewData.authorizedClinicalDetails.reviewedAt ? new Date(medicalReviewData.authorizedClinicalDetails.reviewedAt).toLocaleString() : 'N/A'}.
                           </div>
@@ -611,7 +622,7 @@ const DonorsManagement = () => {
                               </>
                             ) : (
                               <>
-                                <FaCheckCircle /> Save Clearance &amp; Notify
+                                <BsCheckCircleFill /> Save Clearance &amp; Notify
                               </>
                             )}
                           </button>

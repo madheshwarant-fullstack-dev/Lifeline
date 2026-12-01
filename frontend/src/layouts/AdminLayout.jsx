@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PageTransition from '../components/common/PageTransition';
 import { 
   BsDropletFill, 
   BsSpeedometer2, 
@@ -13,10 +14,11 @@ import {
   BsBarChartFill, 
   BsBell, 
   BsGearFill, 
-  BsBoxArrowRight,
-  BsList,
-  BsArrowLeft,
-  BsHeartPulse
+  BsBoxArrowRight, 
+  BsList, 
+  BsArrowLeft, 
+  BsHeartPulse,
+  BsGeoAltFill
 } from 'react-icons/bs';
 
 const AdminLayout = () => {
@@ -30,37 +32,68 @@ const AdminLayout = () => {
   };
 
   return (
-    <div className="d-flex flex-column min-vh-100 bg-light">
-      {/* Admin Top Header */}
-      <header className="bg-dark text-white px-3 py-2 border-bottom border-secondary border-opacity-50 sticky-top">
+    <div className="d-flex flex-column min-vh-100 admin-dark-theme" style={{ backgroundColor: '#101828', color: '#F8FAFC' }}>
+      {/* Admin Top Header - Midnight Navy */}
+      <header 
+        className="px-3 px-md-4 py-2.5 border-bottom sticky-top"
+        style={{ 
+          backgroundColor: '#0B1120', 
+          borderColor: '#1E293B',
+          backdropFilter: 'blur(16px)',
+          zIndex: 1040
+        }}
+      >
         <div className="d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-3">
             <button 
-              className="btn btn-sm btn-outline-light d-lg-none"
+              className="btn btn-sm btn-outline-secondary d-lg-none text-light border-secondary"
               onClick={() => setSidebarOpen(!sidebarOpen)}
+              type="button"
+              aria-label="Toggle navigation drawer"
             >
-              <BsList />
+              <BsList size={18} />
             </button>
-            <div className="d-flex align-items-center gap-2">
-              <span className="brand-logo-badge p-1" style={{ width: '32px', height: '32px', fontSize: '1rem' }}>
+            <div className="d-flex align-items-center gap-2.5">
+              <span 
+                className="brand-logo-badge" 
+                style={{ 
+                  width: '34px', 
+                  height: '34px', 
+                  fontSize: '1rem',
+                  background: '#DC2626'
+                }}
+              >
                 <BsDropletFill />
               </span>
-              <span className="fw-bold fs-5 text-white">
-                Life<span className="text-danger">Line</span> <span className="badge bg-danger small ms-1">ADMIN CONSOLE</span>
-              </span>
+              <div className="d-flex align-items-baseline gap-2">
+                <span className="fw-bolder fs-5 text-white lh-1" style={{ letterSpacing: '-0.02em' }}>
+                  LIFE<span className="text-danger">LINE</span>
+                </span>
+                <span 
+                  className="badge px-2 py-0.5 rounded-pill"
+                  style={{ background: 'rgba(220, 38, 38, 0.2)', color: '#FCA5A5', border: '1px solid rgba(220, 38, 38, 0.35)', fontSize: '9px', fontWeight: 700 }}
+                >
+                  ADMIN CONSOLE
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="d-flex align-items-center gap-3">
-            <NavLink to="/" className="btn btn-outline-light btn-sm d-flex align-items-center gap-1">
+            <NavLink 
+              to="/" 
+              className="btn btn-sm d-none d-sm-flex align-items-center gap-1.5 rounded-pill px-3"
+              style={{ background: '#1E293B', color: '#CBD5E1', border: '1px solid #334155', fontSize: '12px' }}
+            >
               <BsArrowLeft size={12} /> View Public Portal
             </NavLink>
-            <div className="text-end d-none d-sm-block">
+            <div className="text-end d-none d-md-block">
               <div className="small fw-semibold text-white">{user?.name || 'Administrator'}</div>
-              <small className="text-light text-opacity-50" style={{ fontSize: '11px' }}>Chief Administrator</small>
+              <small style={{ color: '#94A3B8', fontSize: '10.5px' }}>Chief Health Systems Officer</small>
             </div>
             <button 
-              className="btn btn-danger btn-sm rounded-pill px-3 d-flex align-items-center gap-1.5"
+              className="btn btn-sm btn-danger px-3 d-flex align-items-center gap-1.5 fw-semibold rounded"
+              style={{ fontSize: '12px' }}
               onClick={handleLogout}
             >
               <BsBoxArrowRight size={12} /> Sign Out
@@ -69,58 +102,127 @@ const AdminLayout = () => {
         </div>
       </header>
 
-      <div className="d-flex flex-grow-1 position-relative" style={{ minHeight: 'calc(100vh - 53px)' }}>
-        {/* Admin Sidebar */}
+      <div className="d-flex flex-grow-1 position-relative" style={{ minHeight: 'calc(100vh - 57px)' }}>
+        {/* Admin Dark Sidebar */}
         <aside 
-          className={`dashboard-sidebar bg-white border-end d-flex flex-column ${sidebarOpen ? 'd-flex' : 'd-none d-lg-flex'}`}
-          style={{ width: '260px', minWidth: '260px', flexShrink: 0 }}
+          className={`admin-sidebar-dark d-flex flex-column ${sidebarOpen ? 'd-flex' : 'd-none d-lg-flex'}`}
+          style={{ 
+            width: '260px', 
+            minWidth: '260px', 
+            flexShrink: 0,
+            backgroundColor: '#0B1120',
+            borderRight: '1px solid #1E293B'
+          }}
         >
-          <div className="p-3 border-bottom bg-light bg-opacity-75">
-            <small className="text-uppercase tracking-wider fw-bold text-muted" style={{ fontSize: '11px' }}>
-              Management Operations
+          <div className="p-3 border-bottom" style={{ borderColor: '#1E293B' }}>
+            <small className="text-uppercase tracking-wider fw-bold" style={{ fontSize: '10.5px', color: '#64748B', letterSpacing: '0.08em' }}>
+              Core Operations
             </small>
           </div>
-          <nav className="nav flex-column py-2 flex-grow-1">
-            <NavLink to="/admin" className="sidebar-link" end onClick={() => setSidebarOpen(false)}>
-              <BsSpeedometer2 /> Dashboard
+          <nav className="nav flex-column py-2 flex-grow-1 gap-1 px-2">
+            <NavLink 
+              to="/admin" 
+              className="sidebar-link rounded-2" 
+              end 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsSpeedometer2 size={15} /> Overview
             </NavLink>
-            <NavLink to="/admin/users" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsPeople /> Users Management
+            <NavLink 
+              to="/admin/donors" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsPersonCheck size={15} /> Donors &amp; GPS
             </NavLink>
-            <NavLink to="/admin/donors" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsPersonCheck /> Donors & Verification
+            <NavLink 
+              to="/admin/users" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsPeople size={15} /> Patients &amp; Users
             </NavLink>
-            <NavLink to="/admin/requests" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsCardChecklist /> Blood Requests
+            <NavLink 
+              to="/admin/requests" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsCardChecklist size={15} /> Blood Requests
             </NavLink>
-            <NavLink to="/admin/emergency" className="sidebar-link text-danger fw-semibold" onClick={() => setSidebarOpen(false)}>
-              <BsExclamationTriangleFill /> Emergency Requests
+            <NavLink 
+              to="/admin/emergency" 
+              className="sidebar-link rounded-2" 
+              style={{ color: '#FDA4AF' }}
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsExclamationTriangleFill size={15} style={{ color: '#E11D48' }} /> Emergency Queue
             </NavLink>
-            <NavLink to="/admin/screenings" className="sidebar-link text-primary fw-semibold" onClick={() => setSidebarOpen(false)}>
-              <BsHeartPulse /> Medical Screenings
+            <NavLink 
+              to="/admin/screenings" 
+              className="sidebar-link rounded-2" 
+              style={{ color: '#60A5FA' }}
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsHeartPulse size={15} style={{ color: '#3B82F6' }} /> Medical Reviews
             </NavLink>
-            <NavLink to="/admin/donations" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsHeartFill /> Donations
+            <NavLink 
+              to="/admin/donations" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsHeartFill size={15} /> Transfusion Records
             </NavLink>
-            <NavLink to="/admin/hospitals" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsHospital /> Hospitals
+            <NavLink 
+              to="/admin/hospitals" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsHospital size={15} /> Hospital Centers
             </NavLink>
-            <NavLink to="/admin/reports" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsBarChartFill /> Reports & Analytics
+            <NavLink 
+              to="/find-donors" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsGeoAltFill size={15} /> Location Monitoring
             </NavLink>
-            <NavLink to="/admin/notifications" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsBell /> System Alerts
+            <NavLink 
+              to="/admin/reports" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsBarChartFill size={15} /> Compliance Reports
             </NavLink>
-            <NavLink to="/admin/settings" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-              <BsGearFill /> Settings
+            <NavLink 
+              to="/admin/notifications" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsBell size={15} /> Telemetry Alerts
+            </NavLink>
+            <NavLink 
+              to="/admin/settings" 
+              className="sidebar-link rounded-2" 
+              onClick={() => setSidebarOpen(false)}
+            >
+              <BsGearFill size={15} /> Platform Settings
             </NavLink>
           </nav>
         </aside>
 
-        {/* Admin Content Area */}
-        <main className="flex-grow-1 p-3 p-md-4 p-xl-4 bg-light" style={{ minWidth: 0, overflowX: 'hidden' }}>
-          <div className="container-fluid px-0 px-xl-2" style={{ maxWidth: '1400px' }}>
-            <Outlet />
+        {/* Admin Content Area - Dark Midnight Navy Theme */}
+        <main 
+          className="flex-grow-1 p-3 p-md-4 p-xl-4" 
+          style={{ 
+            minWidth: 0, 
+            overflowX: 'hidden',
+            backgroundColor: '#101828'
+          }}
+        >
+          <div className="container-fluid px-0 px-xl-2" style={{ maxWidth: '1440px' }}>
+            <PageTransition>
+              <Outlet />
+            </PageTransition>
           </div>
         </main>
       </div>

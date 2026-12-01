@@ -4,7 +4,7 @@ import { adminService } from '../../services/adminService';
 import { useWebSocket } from '../../context/WebSocketContext';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
 import StatusBadge from '../../components/common/StatusBadge';
-import { FaExclamationTriangle, FaHospital, FaPhoneAlt, FaMapMarkerAlt, FaCalendarAlt, FaArrowRight, FaClock } from 'react-icons/fa';
+import { BsExclamationTriangleFill, BsHospital, BsTelephoneFill, BsGeoAltFill, BsCalendarFill, BsArrowRight, BsClockHistory } from 'react-icons/bs';
 
 const EmergencyRequests = () => {
   const { subscribe } = useWebSocket();
@@ -55,7 +55,7 @@ const EmergencyRequests = () => {
         <div>
           <div className="d-flex align-items-center gap-2 mb-1">
             <span className="p-1.5 bg-danger text-white rounded-circle d-inline-flex fs-6">
-              <FaExclamationTriangle />
+              <BsExclamationTriangleFill />
             </span>
             <h2 className="fw-bold mb-0 text-danger">Emergency Blood Shortage Queue</h2>
           </div>
@@ -72,7 +72,7 @@ const EmergencyRequests = () => {
         </div>
       ) : emergencies.length === 0 ? (
         <div className="bc-card p-5 bg-white text-center rounded-3 border">
-          <FaClock className="text-success mb-3" size={36} />
+          <BsClockHistory className="text-success mb-3" size={36} />
           <h5 className="fw-bold text-dark">No Active Emergency Requests</h5>
           <p className="text-muted small mb-0">All acute emergency blood requests are fulfilled or none are currently active.</p>
         </div>
@@ -89,7 +89,7 @@ const EmergencyRequests = () => {
                     <div>
                       <h4 className="fw-bold text-dark mb-0">{req.patientName}</h4>
                       <small className="text-danger fw-bold d-flex align-items-center gap-1">
-                        <FaClock size={11} /> Registered: {getTimeAgo(req.createdAt)}
+                        <BsClockHistory size={11} /> Registered: {getTimeAgo(req.createdAt)}
                       </small>
                     </div>
                   </div>
@@ -100,13 +100,13 @@ const EmergencyRequests = () => {
                   <div className="col-6">
                     <span className="text-muted d-block" style={{ fontSize: '11px' }}>Hospital:</span>
                     <strong className="text-dark d-flex align-items-center gap-1">
-                      <FaHospital className="text-secondary" /> {req.hospitalName}
+                      <BsHospital className="text-secondary" /> {req.hospitalName}
                     </strong>
                   </div>
                   <div className="col-6">
                     <span className="text-muted d-block" style={{ fontSize: '11px' }}>Location / State:</span>
                     <strong className="text-dark d-flex align-items-center gap-1">
-                      <FaMapMarkerAlt className="text-danger" /> {req.city}{req.state ? `, ${req.state}` : ''}
+                      <BsGeoAltFill className="text-danger" /> {req.city}{req.state ? `, ${req.state}` : ''}
                     </strong>
                   </div>
                   <div className="col-6">
@@ -120,7 +120,7 @@ const EmergencyRequests = () => {
                   <div className="col-12 mt-1 pt-1 border-top">
                     <span className="text-muted d-block" style={{ fontSize: '11px' }}>Direct Phone:</span>
                     <strong className="text-dark d-flex align-items-center gap-1">
-                      <FaPhoneAlt className="text-secondary" /> {req.contactNumber}
+                      <BsTelephoneFill className="text-secondary" /> {req.contactNumber}
                     </strong>
                   </div>
                 </div>
@@ -137,7 +137,7 @@ const EmergencyRequests = () => {
                     to={`/requests/${req.id}`}
                     className="btn btn-sm btn-danger fw-bold px-3 d-flex align-items-center gap-1.5"
                   >
-                    Triage & Donors <FaArrowRight size={10} />
+                    Triage & Donors <BsArrowRight size={10} />
                   </Link>
                 </div>
               </div>

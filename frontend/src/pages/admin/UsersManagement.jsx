@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { adminService } from '../../services/adminService';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { BLOOD_GROUPS } from '../../utils/constants';
-import { FaSearch, FaBan, FaCheck, FaTrash, FaCheckCircle, FaExclamationCircle, FaShieldAlt } from 'react-icons/fa';
+import { BsSearch, BsSlashCircleFill, BsCheckLg, BsTrashFill, BsCheckCircleFill, BsExclamationCircleFill, BsShieldCheck } from 'react-icons/bs';
 
 const UsersManagement = ({ initialRole = '' }) => {
   const [users, setUsers] = useState([]);
@@ -121,14 +121,14 @@ const UsersManagement = ({ initialRole = '' }) => {
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaCheckCircle className="me-2" /> {feedback}
+          <BsCheckCircleFill className="me-2" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
 
       {errorMsg && (
         <div className="alert alert-danger alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaExclamationCircle className="me-2" /> {errorMsg}
+          <BsExclamationCircleFill className="me-2" /> {errorMsg}
           <button type="button" className="btn-close py-2.5" onClick={() => setErrorMsg('')} />
         </div>
       )}
@@ -140,7 +140,7 @@ const UsersManagement = ({ initialRole = '' }) => {
             <div className="col-md-4">
               <div className="input-group input-group-sm">
                 <span className="input-group-text bg-light text-muted">
-                  <FaSearch size={12} />
+                  <BsSearch size={12} />
                 </span>
                 <input
                   type="text"
@@ -224,11 +224,11 @@ const UsersManagement = ({ initialRole = '' }) => {
                         <div className="mt-1 d-flex align-items-center gap-1">
                           {u.isVerified ? (
                             <span className="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style={{ fontSize: '10px' }}>
-                              <FaShieldAlt className="me-1" /> Verified Partner
+                              <BsShieldCheck className="me-1" /> Verified Partner
                             </span>
                           ) : (
                             <span className="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-2 py-0.5" style={{ fontSize: '10px' }}>
-                              <FaShieldAlt className="me-1" /> Unverified
+                              <BsShieldCheck className="me-1" /> Unverified
                             </span>
                           )}
                           {u.registrationNumber && (
@@ -273,7 +273,7 @@ const UsersManagement = ({ initialRole = '' }) => {
                             onClick={() => handleVerifyHospital(u)}
                             title={u.isVerified ? 'Revoke Hospital Verification' : 'Verify Hospital Account'}
                           >
-                            <FaShieldAlt size={10} className="me-1" />
+                            <BsShieldCheck size={10} className="me-1" />
                             {u.isVerified ? 'Unverify' : 'Verify'}
                           </button>
                         )}
@@ -284,7 +284,7 @@ const UsersManagement = ({ initialRole = '' }) => {
                           onClick={() => handleToggleStatus(u)}
                           title={u.status === 'ACTIVE' ? 'Suspend Account' : 'Activate Account'}
                         >
-                          {u.status === 'ACTIVE' ? <><FaBan size={10} /> Block</> : <><FaCheck size={10} /> Unblock</>}
+                          {u.status === 'ACTIVE' ? <><BsSlashCircleFill size={10} /> Block</> : <><BsCheckLg size={10} /> Unblock</>}
                         </button>
 
                         {u.role !== 'ADMIN' && (
@@ -294,7 +294,7 @@ const UsersManagement = ({ initialRole = '' }) => {
                             onClick={() => handleDeleteUser(u)}
                             title="Delete Permanently"
                           >
-                            <FaTrash size={11} />
+                            <BsTrashFill size={11} />
                           </button>
                         )}
                       </div>

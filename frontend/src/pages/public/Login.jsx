@@ -1,11 +1,24 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
-import { FaTint, FaLock, FaEnvelope, FaSignInAlt, FaExclamationCircle } from 'react-icons/fa';
+import TiltCard from '../../components/3d/TiltCard';
+import { 
+  BsDropletFill, 
+  BsLockFill, 
+  BsEnvelopeFill, 
+  BsBoxArrowInRight, 
+  BsExclamationCircleFill,
+  BsEyeFill,
+  BsEyeSlashFill,
+  BsInfoCircleFill
+} from 'react-icons/bs';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showForgotModal, setShowForgotModal] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -53,7 +66,7 @@ const Login = () => {
         <div className="text-center mb-4">
           <Link to="/" className="d-inline-flex align-items-center gap-2 text-decoration-none mb-2">
             <span className="brand-logo-badge">
-              <FaTint />
+              <BsDropletFill />
             </span>
             <span className="fw-bolder fs-3 text-dark">
               Life<span className="text-danger">Line</span>
@@ -63,20 +76,35 @@ const Login = () => {
           <p className="text-muted small">Sign in to your account to manage blood requests & donations</p>
         </div>
 
-        <div className="bc-card p-4 p-sm-5 bg-white shadow-sm">
-          {error && (
-            <div className="alert alert-danger d-flex align-items-center gap-2 small py-2.5 mb-3" role="alert">
-              <FaExclamationCircle className="flex-shrink-0" />
-              <div>{error}</div>
-            </div>
-          )}
+        <TiltCard maxTilt={3.5} glareOpacity={0.14} className="rounded-3">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="bc-card p-4 p-sm-5 bg-white shadow-sm"
+          >
+          <AnimatePresence>
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2 }}
+                className="alert alert-danger d-flex align-items-center gap-2 small py-2.5 mb-3"
+                role="alert"
+              >
+                <BsExclamationCircleFill className="flex-shrink-0" />
+                <div>{error}</div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <form onSubmit={handleLogin}>
             <div className="mb-3">
               <label className="form-label small fw-bold text-secondary">Email Address</label>
               <div className="input-group">
                 <span className="input-group-text bg-light text-muted border-end-0">
-                  <FaEnvelope size={14} />
+                  <BsEnvelopeFill size={14} />
                 </span>
                 <input
                   type="email"
@@ -92,21 +120,52 @@ const Login = () => {
             <div className="mb-4">
               <div className="d-flex justify-content-between align-items-center mb-1">
                 <label className="form-label small fw-bold text-secondary mb-0">Password</label>
+                <button
+                  type="button"
+                  className="btn btn-link p-0 text-decoration-none small text-danger fw-semibold"
+                  style={{ fontSize: '12px' }}
+                  onClick={() => setShowForgotModal(true)}
+                >
+                  Forgot password?
+                </button>
               </div>
               <div className="input-group">
                 <span className="input-group-text bg-light text-muted border-end-0">
-                  <FaLock size={14} />
+                  <BsLockFill size={14} />
                 </span>
                 <input
-                  type="password"
-                  className="form-control border-start-0"
+                  type={showPassword ? 'text' : 'password'}
+                  className="form-control border-start-0 border-end-0"
                   required
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                <button
+                  type="button"
+                  className="input-group-text bg-white text-muted border-start-0 cursor-pointer"
+                  onClick={() => setShowPassword(!showPassword)}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <BsEyeSlashFill size={15} /> : <BsEyeFill size={15} />}
+                </button>
               </div>
             </div>
+
+            {showForgotModal && (
+              <div className="alert alert-info py-2.5 px-3 small rounded-3 mb-3 d-flex align-items-start gap-2 border">
+                <BsInfoCircleFill className="text-info mt-1 flex-shrink-0" />
+                <div>
+                  <strong>Password Recovery:</strong> For clinical and donor identity protection, password resets are verified via SMS/Email OTP or directly through the 24/7 hotline <strong>1800-120-BLOOD</strong> (help@bloodconnect.org).
+                  <div className="mt-1 text-end">
+                    <button type="button" className="btn btn-xs btn-outline-info" onClick={() => setShowForgotModal(false)}>
+                      Dismiss
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <button
               type="submit"
@@ -120,7 +179,7 @@ const Login = () => {
                 </>
               ) : (
                 <>
-                  <FaSignInAlt /> Sign In
+                  <BsBoxArrowInRight /> Sign In
                 </>
               )}
             </button>
@@ -178,7 +237,8 @@ const Login = () => {
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
+      </TiltCard>
 
         <div className="text-center mt-3">
           <span className="text-muted small">Don't have an account yet? </span>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 
@@ -9,13 +9,18 @@ import AdminLayout from './layouts/AdminLayout';
 
 // Common
 import ProtectedRoute from './components/common/ProtectedRoute';
+import ScrollToTop from './components/common/ScrollToTop';
+import IntroAnimation from './components/IntroAnimation';
 
 // Public Pages
 import Home from './pages/public/Home';
 import About from './pages/public/About';
+import HowItWorks from './pages/public/HowItWorks';
 import BloodGroups from './pages/public/BloodGroups';
 import HospitalInfo from './pages/public/HospitalInfo';
 import Contact from './pages/public/Contact';
+import FAQ from './pages/public/FAQ';
+import PrivacyPolicy from './pages/public/PrivacyPolicy';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
 import FindDonors from './pages/public/FindDonors';
@@ -38,6 +43,37 @@ const RoleAwareRequesterDashboard = () => {
   const { user } = useAuth();
   return user?.role === 'HOSPITAL' ? <HospitalDashboard /> : <RequesterDashboard />;
 };
+
+const RoleAwareDashboard = () => {
+  const { user, isAuthenticated } = useAuth();
+  if (!isAuthenticated || !user) return <Navigate to="/login" replace />;
+  if (user.role === 'ADMIN') return <Navigate to="/admin" replace />;
+  if (user.role === 'DONOR') return <Navigate to="/donor/dashboard" replace />;
+  if (user.role === 'HOSPITAL') return <Navigate to="/hospital/dashboard" replace />;
+  return <Navigate to="/requester/dashboard" replace />;
+};
+
+const RoleAwareNotifications = () => {
+  const { user, isAuthenticated } = useAuth();
+  if (!isAuthenticated || !user) return <Navigate to="/login" replace />;
+  if (user.role === 'ADMIN') return <Navigate to="/admin/notifications" replace />;
+  if (user.role === 'DONOR') return <Navigate to="/donor/notifications" replace />;
+  return <Navigate to="/requester/notifications" replace />;
+};
+
+const RoleAwareProfile = () => {
+  const { user, isAuthenticated } = useAuth();
+  if (!isAuthenticated || !user) return <Navigate to="/login" replace />;
+  if (user.role === 'DONOR') return <Navigate to="/donor/profile" replace />;
+  return <Navigate to="/requester/dashboard" replace />;
+};
+
+const RoleAwareHistory = () => {
+  const { user, isAuthenticated } = useAuth();
+  if (!isAuthenticated || !user) return <Navigate to="/login" replace />;
+  if (user.role === 'DONOR') return <Navigate to="/donor/history" replace />;
+  return <Navigate to="/requester/my-requests" replace />;
+};
 import MyRequests from './pages/requester/MyRequests';
 import RequestDetails from './pages/requester/RequestDetails';
 
@@ -54,20 +90,53 @@ import ReportsAnalytics from './pages/admin/ReportsAnalytics';
 import AdminSettings from './pages/admin/AdminSettings';
 
 function App() {
+  const [showIntro, setShowIntro] = useState(true);
+  const [homepageVisible, setHomepageVisible] = useState(false);
+
   return (
-    <Routes>
+    <>
+      {showIntro && (
+        <IntroAnimation
+          onExitStart={() => setHomepageVisible(true)}
+          onComplete={() => setShowIntro(false)}
+        />
+      )}
+      <div
+        inert={showIntro ? '' : undefined}
+        className={`lifeline-homepage-shell ${
+          homepageVisible ? (showIntro ? '' : 'is-settled') : 'is-hidden'
+        }`}
+      >
+        <ScrollToTop />
+        <Routes>
       {/* 1. PUBLIC ROUTES */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="/blood-groups" element={<BloodGroups />} />
         <Route path="/hospital-info" element={<HospitalInfo />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/become-donor" element={<Navigate to="/register?role=DONOR" replace />} />
         <Route path="/find-donors" element={<FindDonors />} />
         <Route path="/donors" element={<FindDonors />} />
+        <Route path="/live-location" element={<FindDonors defaultView="MAP" />} />
+        <Route path="/live-map" element={<FindDonors defaultView="MAP" />} />
+        <Route path="/map" element={<FindDonors defaultView="MAP" />} />
         <Route path="/requests/:id" element={<RequestDetails />} />
+        <Route path="/dashboard" element={<RoleAwareDashboard />} />
+        <Route path="/notifications" element={<RoleAwareNotifications />} />
+        <Route path="/profile" element={<RoleAwareProfile />} />
+        <Route path="/profile/edit" element={<RoleAwareProfile />} />
+        <Route path="/history" element={<RoleAwareHistory />} />
+        <Route path="/emergency" element={<Navigate to="/requester/create-request?urgency=EMERGENCY" replace />} />
+        <Route path="/requests/emergency" element={<Navigate to="/requester/create-request?urgency=EMERGENCY" replace />} />
+        <Route path="/requests/new" element={<Navigate to="/requester/create-request" replace />} />
+        <Route path="/requests/history" element={<Navigate to="/requester/my-requests" replace />} />
       </Route>
 
       {/* 2. DONOR DASHBOARD ROUTES (Protected: DONOR) */}
@@ -157,7 +226,9 @@ function App() {
           </div>
         }
       />
-    </Routes>
+      </Routes>
+      </div>
+    </>
   );
 }
 

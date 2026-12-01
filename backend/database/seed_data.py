@@ -2,7 +2,7 @@ from datetime import datetime, timezone, timedelta
 from database.connection import get_db
 from services.auth_service import hash_password
 
-# City to State lookup for Indian geography
+
 CITY_STATE_MAP = {
     "Chennai": "Tamil Nadu",
     "Coimbatore": "Tamil Nadu",

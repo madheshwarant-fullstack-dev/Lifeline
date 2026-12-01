@@ -1,18 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  FaBroadcastTower,
-  FaCheck,
-  FaExclamationTriangle,
-  FaHospital,
-  FaLocationArrow,
-  FaLock,
-  FaMapMarkerAlt,
-  FaStopCircle,
-  FaSyncAlt,
-  FaTimes,
-  FaToggleOff,
-  FaToggleOn,
-} from 'react-icons/fa';
+  BsBroadcast,
+  BsCheckLg,
+  BsExclamationTriangleFill,
+  BsHospital,
+  BsGeoAltFill,
+  BsLockFill,
+  BsStopCircleFill,
+  BsArrowRepeat,
+  BsXLg,
+  BsToggleOff,
+  BsToggleOn,
+} from 'react-icons/bs';
 import { donorService } from '../../services/donorService';
 import { useWebSocket } from '../../context/WebSocketContext';
 import ConfirmDialog from '../common/ConfirmDialog';
@@ -32,7 +31,7 @@ const formatTimestamp = (value) => {
   return parsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 };
 
-const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
+const DonorLiveTrackingCard = ({ donor, onStatusChange, hideAvailabilityToggle = false }) => {
   const { connected: wsConnected, subscribe } = useWebSocket();
 
   const [sharingEnabled, setSharingEnabled] = useState(Boolean(donor?.locationSharingEnabled));
@@ -323,7 +322,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
                   sharingEnabled ? 'bg-success-subtle text-success border border-success' : 'bg-light text-secondary border'
                 }`}
               >
-                <FaBroadcastTower size={11} />
+                <BsBroadcast size={11} />
                 {sharingEnabled ? 'LIVE LOCATION ACTIVE' : 'LOCATION SHARING OFF'}
               </span>
               <h5 className="fw-bold text-dark mb-1">Real-Time Donor GPS Tracking</h5>
@@ -349,7 +348,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
           {errorMsg && (
             <div className="alert alert-danger py-2 small mb-3 d-flex justify-content-between align-items-center">
               <span>
-                <FaExclamationTriangle className="me-1" /> {errorMsg}
+                <BsExclamationTriangleFill className="me-1" /> {errorMsg}
               </span>
               <button type="button" className="btn-close btn-sm" onClick={() => setErrorMsg('')} />
             </div>
@@ -370,7 +369,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
               </label>
             </div>
             <div className="text-muted d-flex align-items-center gap-1" style={{ fontSize: '0.78rem' }}>
-              <FaLock size={11} /> Exact GPS coordinates are never public; inactive locations auto-expire after 30 minutes.
+              <BsLockFill size={11} /> Exact GPS coordinates are never public; inactive locations auto-expire after 30 minutes.
             </div>
           </div>
 
@@ -383,7 +382,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
                   disabled={togglingShare}
                   onClick={handleStartSharing}
                 >
-                  <FaLocationArrow size={12} />
+                  <BsGeoAltFill size={12} />
                   {togglingShare || geoState === 'requesting' ? 'Starting GPS...' : 'Start Sharing'}
                 </button>
               ) : (
@@ -393,22 +392,24 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
                   disabled={togglingShare}
                   onClick={handleStopSharing}
                 >
-                  <FaStopCircle size={13} />
+                  <BsStopCircleFill size={13} />
                   {togglingShare ? 'Stopping...' : 'Stop Sharing'}
                 </button>
               )}
 
-              <button
-                type="button"
-                className={`btn btn-sm d-inline-flex align-items-center gap-1 ${
-                  availability ? 'btn-outline-success' : 'btn-outline-secondary'
-                }`}
-                disabled={togglingAvail}
-                onClick={handleAvailabilityToggle}
-              >
-                {availability ? <FaToggleOn size={16} /> : <FaToggleOff size={16} />}
-                {availability ? 'Available' : 'Unavailable'}
-              </button>
+              {!hideAvailabilityToggle && (
+                <button
+                  type="button"
+                  className={`btn btn-sm d-inline-flex align-items-center gap-1 ${
+                    availability ? 'btn-outline-success' : 'btn-outline-secondary'
+                  }`}
+                  disabled={togglingAvail}
+                  onClick={handleAvailabilityToggle}
+                >
+                  {availability ? <BsToggleOn size={16} /> : <BsToggleOff size={16} />}
+                  {availability ? 'Available' : 'Unavailable'}
+                </button>
+              )}
             </div>
 
             <div className="text-end small text-muted">
@@ -437,7 +438,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
               onClick={loadInvitations}
               title="Refresh invitations"
             >
-              <FaSyncAlt size={12} />
+              <BsArrowRepeat size={12} />
             </button>
           </div>
 
@@ -445,7 +446,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
             <div className="text-center py-4 small text-muted">Checking hospital invitations...</div>
           ) : activeInvitations.length === 0 ? (
             <div className="text-center py-4 bg-light rounded-3 border">
-              <FaMapMarkerAlt className="text-muted mb-2" size={22} />
+              <BsGeoAltFill className="text-muted mb-2" size={22} />
               <h6 className="fw-bold text-dark mb-1">No Active Emergency Invitations</h6>
               <p className="text-muted small mb-0">
                 Keep availability on and live sharing active during emergencies to receive rapid invitations.
@@ -470,7 +471,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
                         <div className="d-flex align-items-center flex-wrap gap-2 mb-1">
                           <span className="badge bg-danger">{bloodGroup}</span>
                           <span className="fw-bold text-dark small">
-                            <FaHospital className="me-1 text-danger" />
+                            <BsHospital className="me-1 text-danger" />
                             {hospitalName}
                           </span>
                           {distKm !== null && distKm !== undefined && (
@@ -499,7 +500,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
                               })
                             }
                           >
-                            <FaCheck size={11} className="me-1" /> Accept
+                            <BsCheckLg size={11} className="me-1" /> Accept
                           </button>
                           <button
                             type="button"
@@ -513,7 +514,7 @@ const DonorLiveTrackingCard = ({ donor, onStatusChange }) => {
                               })
                             }
                           >
-                            <FaTimes size={11} /> Decline
+                            <BsXLg size={11} /> Decline
                           </button>
                         </div>
                       )}

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import L from 'leaflet';
 import { Circle, MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from 'react-leaflet';
-import { FaBroadcastTower, FaCheck, FaHospital, FaPaperPlane, FaShieldAlt, FaStethoscope } from 'react-icons/fa';
+import { BsBroadcast, BsCheckLg, BsHospital, BsSendFill, BsShieldCheck, BsClipboard2PulseFill } from 'react-icons/bs';
 
 const DEFAULT_CENTER = [13.0633, 80.2519]; // Default center when GPS not yet selected
 
@@ -119,7 +119,7 @@ const LiveDonorMap = ({
               <Popup>
                 <div className="small">
                   <div className="fw-bold text-danger d-flex align-items-center gap-1 mb-1">
-                    <FaHospital /> {hospitalName}
+                    <BsHospital /> {hospitalName}
                   </div>
                   <div className="text-muted">Search Radius: {radiusKm} km</div>
                   <div className="text-muted" style={{ fontSize: '0.75rem' }}>
@@ -177,10 +177,10 @@ const LiveDonorMap = ({
                     </div>
                     <div className="text-muted mb-2 d-flex align-items-center gap-2" style={{ fontSize: '0.75rem' }}>
                       <span className="d-inline-flex align-items-center gap-1 text-success">
-                        <FaShieldAlt /> Verified
+                        <BsShieldCheck /> Verified
                       </span>
                       <span className="d-inline-flex align-items-center gap-1">
-                        <FaBroadcastTower /> {formatAge(donor.lastLocationUpdatedAt)}
+                        <BsBroadcast /> {formatAge(donor.lastLocationUpdatedAt)}
                       </span>
                     </div>
 
@@ -191,7 +191,7 @@ const LiveDonorMap = ({
                         style={{ fontSize: '0.78rem' }}
                         onClick={() => onReviewDonor(donor)}
                       >
-                        <FaStethoscope size={11} /> Donor Medical Review
+                        <BsClipboard2PulseFill size={11} /> Donor Medical Review
                       </button>
                     )}
 
@@ -219,7 +219,7 @@ const LiveDonorMap = ({
                           >
                             {isSelected ? (
                               <>
-                                <FaCheck size={10} className="me-1" /> Selected
+                                <BsCheckLg size={10} className="me-1" /> Selected
                               </>
                             ) : (
                               'Select'
@@ -232,7 +232,7 @@ const LiveDonorMap = ({
                             className="btn btn-sm btn-blood flex-grow-1"
                             onClick={() => onInviteDonor(donor)}
                           >
-                            <FaPaperPlane size={10} className="me-1" /> Invite
+                            <BsSendFill size={10} className="me-1" /> Invite
                           </button>
                         )}
                       </div>

@@ -6,18 +6,18 @@ import StatusBadge from '../../components/common/StatusBadge';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
 import { 
-  FaHeartbeat, 
-  FaHospital, 
-  FaMapMarkerAlt, 
-  FaPhoneAlt, 
-  FaCheckCircle, 
-  FaExclamationCircle, 
-  FaArrowLeft, 
-  FaShieldAlt, 
-  FaInfoCircle, 
-  FaFileMedicalAlt, 
-  FaClipboardCheck 
-} from 'react-icons/fa';
+  BsHeartPulseFill, 
+  BsHospital, 
+  BsGeoAltFill, 
+  BsTelephoneFill, 
+  BsCheckCircleFill, 
+  BsExclamationCircleFill, 
+  BsArrowLeft, 
+  BsShieldCheck, 
+  BsInfoCircleFill, 
+  BsFileEarmarkMedicalFill, 
+  BsClipboardCheck 
+} from 'react-icons/bs';
 
 const QUESTIONS = [
   {
@@ -190,7 +190,7 @@ const DonationScreening = () => {
   if (!requestDoc) {
     return (
       <div className="bc-card p-5 bg-white text-center rounded-3 border">
-        <FaExclamationCircle className="text-warning mb-2" size={32} />
+        <BsExclamationCircleFill className="text-warning mb-2" size={32} />
         <h5 className="fw-bold text-dark">Blood Request Not Found</h5>
         <p className="text-muted small">The requested blood donation request could not be located.</p>
         <Link to="/donor/available-requests" className="btn btn-outline-secondary btn-sm">
@@ -207,7 +207,7 @@ const DonationScreening = () => {
       {/* Top Breadcrumb */}
       <div className="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
         <Link to="/donor/dashboard" className="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1.5">
-          <FaArrowLeft size={11} /> Back to Dashboard
+          <BsArrowLeft size={11} /> Back to Dashboard
         </Link>
         <span className="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1.5 fw-semibold small">
           Step: Pre-Donation Health Screening
@@ -216,7 +216,7 @@ const DonationScreening = () => {
 
       {formSuccess && (
         <div className="alert alert-success d-flex align-items-center gap-2 small py-3 mb-4 shadow-sm border-0 border-start border-success border-4" role="alert">
-          <FaCheckCircle className="text-success flex-shrink-0 fs-5" />
+          <BsCheckCircleFill className="text-success flex-shrink-0 fs-5" />
           <div>
             <strong className="d-block text-dark">Screening Submitted Successfully</strong>
             {formSuccess} Authorized hospital medical staff will review your responses.
@@ -226,7 +226,7 @@ const DonationScreening = () => {
 
       {formError && (
         <div className="alert alert-danger d-flex align-items-center gap-2 small py-3 mb-4 shadow-sm border-0 border-start border-danger border-4" role="alert">
-          <FaExclamationCircle className="text-danger flex-shrink-0 fs-5" />
+          <BsExclamationCircleFill className="text-danger flex-shrink-0 fs-5" />
           <div>
             <strong className="d-block text-danger">Please review your submission:</strong>
             {formError}
@@ -262,7 +262,7 @@ const DonationScreening = () => {
             <div className="p-3 bg-light rounded-3 h-100 border border-light-subtle">
               <span className="text-muted text-uppercase fw-bold d-block mb-1" style={{ fontSize: '10px', letterSpacing: '0.5px' }}>Hospital / Transfusion Center</span>
               <strong className="text-dark d-flex align-items-center gap-1.5">
-                <FaHospital className="text-secondary flex-shrink-0" /> {requestDoc.hospitalName}
+                <BsHospital className="text-secondary flex-shrink-0" /> {requestDoc.hospitalName}
               </strong>
             </div>
           </div>
@@ -270,7 +270,7 @@ const DonationScreening = () => {
             <div className="p-3 bg-light rounded-3 h-100 border border-light-subtle">
               <span className="text-muted text-uppercase fw-bold d-block mb-1" style={{ fontSize: '10px', letterSpacing: '0.5px' }}>Hospital Address & City</span>
               <strong className="text-dark d-flex align-items-center gap-1.5">
-                <FaMapMarkerAlt className="text-danger flex-shrink-0" /> {requestDoc.city}{requestDoc.state ? `, ${requestDoc.state}` : ''} ({requestDoc.hospitalAddress || 'Address on file'})
+                <BsGeoAltFill className="text-danger flex-shrink-0" /> {requestDoc.city}{requestDoc.state ? `, ${requestDoc.state}` : ''} ({requestDoc.hospitalAddress || 'Address on file'})
               </strong>
             </div>
           </div>
@@ -278,7 +278,7 @@ const DonationScreening = () => {
             <div className="p-3 bg-light rounded-3 h-100 border border-light-subtle">
               <span className="text-muted text-uppercase fw-bold d-block mb-1" style={{ fontSize: '10px', letterSpacing: '0.5px' }}>Coordination Contact</span>
               <strong className="text-dark d-flex align-items-center gap-1.5">
-                <FaPhoneAlt className="text-secondary flex-shrink-0" /> {requestDoc.contactNumber || requestDoc.requesterPhone || 'Via Lifeline Desk'}
+                <BsTelephoneFill className="text-secondary flex-shrink-0" /> {requestDoc.contactNumber || requestDoc.requesterPhone || 'Via Lifeline Desk'}
               </strong>
             </div>
           </div>
@@ -290,7 +290,7 @@ const DonationScreening = () => {
         <div className="bc-card p-4 p-md-5 bg-white shadow-sm border mb-4">
           <div className="text-center py-3 mb-4 border-bottom">
             <div className="d-inline-flex p-3 rounded-circle bg-info bg-opacity-10 text-primary mb-3">
-              <FaClipboardCheck size={42} className="text-primary" />
+              <BsClipboardCheck size={42} className="text-primary" />
             </div>
 
             {existingScreening.status === 'AWAITING_REVIEW' && (
@@ -333,7 +333,7 @@ const DonationScreening = () => {
           {/* Hospital Coordination Next Steps Box */}
           <div className="p-4 rounded-3 bg-light border mb-4">
             <h5 className="fw-bold text-dark d-flex align-items-center gap-2 mb-3">
-              <FaHospital className="text-danger" /> Hospital Coordination & Next Steps
+              <BsHospital className="text-danger" /> Hospital Coordination & Next Steps
             </h5>
 
             {existingScreening.status === 'AWAITING_REVIEW' && (
@@ -353,7 +353,7 @@ const DonationScreening = () => {
             {existingScreening.status === 'APPROVED' && (
               <div className="small">
                 <div className="alert alert-success d-flex align-items-start gap-2 mb-3">
-                  <FaCheckCircle className="text-success mt-1 flex-shrink-0" />
+                  <BsCheckCircleFill className="text-success mt-1 flex-shrink-0" />
                   <div>
                     <strong>Hospital Instructions:</strong>
                     <div className="mt-1">
@@ -403,7 +403,7 @@ const DonationScreening = () => {
           {/* Submitted Responses Accordion / Summary */}
           <div className="border rounded-3 p-3.5 bg-white">
             <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-              <FaFileMedicalAlt className="text-primary" /> Your Submitted Pre-Donation Answers
+              <BsFileEarmarkMedicalFill className="text-primary" /> Your Submitted Pre-Donation Answers
             </h6>
             <div className="d-flex flex-column gap-3 small">
               {QUESTIONS.map((q) => {
@@ -431,7 +431,7 @@ const DonationScreening = () => {
 
             <div className="mt-3 pt-3 border-top d-flex justify-content-between align-items-center text-muted small">
               <span>
-                <FaShieldAlt className="text-success me-1" /> Declaration signed on {new Date(existingScreening.createdAt).toLocaleString()}
+                <BsShieldCheck className="text-success me-1" /> Declaration signed on {new Date(existingScreening.createdAt).toLocaleString()}
               </span>
               <Link to="/donor/dashboard" className="btn btn-blood btn-sm fw-semibold rounded-pill px-3">
                 Return to Dashboard
@@ -445,7 +445,7 @@ const DonationScreening = () => {
           <div className="mb-4 pb-3 border-bottom">
             <div className="d-flex align-items-center gap-2 mb-2">
               <span className="blood-badge-pill p-2" style={{ width: '38px', height: '38px', fontSize: '1rem' }}>
-                <FaHeartbeat />
+                <BsHeartPulseFill />
               </span>
               <h3 className="fw-bold text-dark mb-0">Pre-Donation Health Screening</h3>
             </div>
@@ -455,7 +455,7 @@ const DonationScreening = () => {
           </div>
 
           <div className="alert alert-info d-flex align-items-center gap-2 small py-2.5 mb-4" role="alert">
-            <FaInfoCircle className="flex-shrink-0 text-primary" size={16} />
+            <BsInfoCircleFill className="flex-shrink-0 text-primary" size={16} />
             <div>
               <strong>Clinical Disclosure Notice:</strong> Answering "Yes" to any question will open a field to provide details for review. Answers are evaluated by authorized medical staff and do not automatically exclude you.
             </div>
@@ -504,7 +504,7 @@ const DonationScreening = () => {
                     {isYes && (
                       <div className="mt-3 pt-3 border-top">
                         <label className="form-label small fw-bold text-danger d-flex align-items-center gap-1.5 mb-1.5">
-                          <FaInfoCircle size={13} /> {q.followUpLabel} *
+                          <BsInfoCircleFill size={13} /> {q.followUpLabel} *
                         </label>
                         <textarea
                           rows={2}
@@ -540,7 +540,7 @@ const DonationScreening = () => {
                 </label>
               </div>
               <small className="text-muted d-block mt-2 ps-4" style={{ fontSize: '11px' }}>
-                <FaShieldAlt className="text-secondary me-1" />
+                <BsShieldCheck className="text-secondary me-1" />
                 Medical Privacy Guarantee: Your screening responses are saved securely, encrypted, and accessible solely to authorized hospital medical staff.
               </small>
             </div>
@@ -562,7 +562,7 @@ const DonationScreening = () => {
                   </>
                 ) : (
                   <>
-                    <FaCheckCircle size={15} /> Submit Screening
+                    <BsCheckCircleFill size={15} /> Submit Screening
                   </>
                 )}
               </button>

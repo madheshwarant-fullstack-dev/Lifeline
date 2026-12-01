@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { donationService } from '../../services/donationService';
 import { BLOOD_GROUPS } from '../../utils/constants';
-import { FaHandHoldingMedical, FaCheck, FaTimes, FaCalendarAlt, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
+import { BsHeartPulseFill, BsCheckLg, BsXLg, BsCalendarFill, BsCheckCircleFill, BsExclamationCircleFill } from 'react-icons/bs';
 
 const DonationsManagement = () => {
   const [donations, setDonations] = useState([]);
@@ -63,7 +63,7 @@ const DonationsManagement = () => {
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaCheckCircle className="me-2" /> {feedback}
+          <BsCheckCircleFill className="me-2" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
@@ -159,7 +159,7 @@ const DonationsManagement = () => {
                             onClick={() => handleUpdateStatus(d.id, 'COMPLETED')}
                             title="Mark Completed"
                           >
-                            <FaCheck size={10} /> Complete
+                            <BsCheckLg size={10} /> Complete
                           </button>
                         )}
                         {d.status !== 'CANCELLED' && (
@@ -169,7 +169,7 @@ const DonationsManagement = () => {
                             onClick={() => handleUpdateStatus(d.id, 'CANCELLED')}
                             title="Cancel"
                           >
-                            <FaTimes size={10} />
+                            <BsXLg size={10} />
                           </button>
                         )}
                       </div>

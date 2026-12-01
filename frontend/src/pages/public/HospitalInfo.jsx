@@ -1,15 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  FaHospital, 
-  FaShieldAlt, 
-  FaUserMd, 
-  FaCheckCircle, 
-  FaFileContract, 
-  FaTint,
-  FaPhoneAlt,
-  FaExclamationCircle
-} from 'react-icons/fa';
+import {
+  BsHospital,
+  BsShieldCheck,
+  BsPersonBadge,
+  BsCheckCircleFill,
+  BsFileEarmarkTextFill,
+  BsDropletFill,
+  BsTelephoneFill,
+  BsExclamationCircleFill
+} from 'react-icons/bs';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
 
 const HospitalInfo = () => {
@@ -19,7 +19,7 @@ const HospitalInfo = () => {
         {/* Header */}
         <div className="text-center mb-5">
           <span className="text-danger fw-bold small text-uppercase tracking-wider d-inline-flex align-items-center gap-1.5 mb-2">
-            <FaHospital /> Clinical Partner Network
+            <BsHospital /> Clinical Partner Network
           </span>
           <h1 className="fw-extrabold text-dark mb-2">Hospital & Blood Bank Information</h1>
           <p className="text-muted small" style={{ maxWidth: '650px', margin: '0 auto' }}>
@@ -52,7 +52,7 @@ const HospitalInfo = () => {
           <div className="col-md-4">
             <div className="bc-card p-4 bg-white h-100 border shadow-sm rounded-3">
               <div className="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center mb-3 p-3">
-                <FaFileContract size={24} />
+                <BsFileEarmarkTextFill size={24} />
               </div>
               <h5 className="fw-bold text-dark mb-2">1. Facility Registration</h5>
               <p className="text-muted small mb-0">
@@ -64,7 +64,7 @@ const HospitalInfo = () => {
           <div className="col-md-4">
             <div className="bc-card p-4 bg-white h-100 border shadow-sm rounded-3">
               <div className="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center mb-3 p-3">
-                <FaShieldAlt size={24} />
+                <BsShieldCheck size={24} />
               </div>
               <h5 className="fw-bold text-dark mb-2">2. Administrative Review</h5>
               <p className="text-muted small mb-0">
@@ -76,7 +76,7 @@ const HospitalInfo = () => {
           <div className="col-md-4">
             <div className="bc-card p-4 bg-white h-100 border shadow-sm rounded-3">
               <div className="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center mb-3 p-3">
-                <FaUserMd size={24} />
+                <BsPersonBadge size={24} />
               </div>
               <h5 className="fw-bold text-dark mb-2">3. Donor Coordination</h5>
               <p className="text-muted small mb-0">
@@ -97,7 +97,7 @@ const HospitalInfo = () => {
             <div className="col-md-6">
               <div className="p-3 bg-light rounded-3 h-100">
                 <h6 className="fw-bold text-dark d-flex align-items-center gap-2 mb-2">
-                  <FaCheckCircle className="text-success" /> Pre-Donation Screening Review
+                  <BsCheckCircleFill className="text-success" /> Pre-Donation Screening Review
                 </h6>
                 <p className="text-muted small mb-0">
                   Hospitals must evaluate donor health disclosures (illnesses, medications, recent procedures) through authorized medical personnel prior to collection.
@@ -108,7 +108,7 @@ const HospitalInfo = () => {
             <div className="col-md-6">
               <div className="p-3 bg-light rounded-3 h-100">
                 <h6 className="fw-bold text-dark d-flex align-items-center gap-2 mb-2">
-                  <FaCheckCircle className="text-success" /> Mandatory Crossmatching
+                  <BsCheckCircleFill className="text-success" /> Mandatory Crossmatching
                 </h6>
                 <p className="text-muted small mb-0">
                   Standard serological crossmatching, infectious disease testing (HIV, Hepatitis, Syphilis, Malaria), and hemoglobin confirmation must be performed on site.
@@ -123,7 +123,7 @@ const HospitalInfo = () => {
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
             <div className="d-flex align-items-center gap-3">
               <div className="p-3 bg-danger-subtle text-danger rounded-circle">
-                <FaPhoneAlt size={20} />
+                <BsTelephoneFill size={20} />
               </div>
               <div>
                 <h6 className="fw-bold mb-0 text-dark">Hospital Support & Verification Desk</h6>

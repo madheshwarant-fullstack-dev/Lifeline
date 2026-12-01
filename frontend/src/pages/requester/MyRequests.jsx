@@ -5,7 +5,8 @@ import { useAuth } from '../../context/AuthContext';
 import StatusBadge from '../../components/common/StatusBadge';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
-import { FaPlusCircle, FaHospital, FaTrash, FaEye, FaArrowRight, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
+import { SkeletonDashboard } from '../../components/common/LoadingSkeleton';
+import { BsPlusCircleFill, BsHospital, BsTrashFill, BsEyeFill, BsArrowRight, BsCheckCircleFill, BsExclamationCircleFill } from 'react-icons/bs';
 
 const MyRequests = () => {
   const { user } = useAuth();
@@ -58,23 +59,20 @@ const MyRequests = () => {
         </div>
         <div className="mt-3 mt-md-0">
           <Link to="/requester/create-request" className="btn btn-blood btn-sm rounded-pill fw-bold d-flex align-items-center gap-1.5 px-3">
-            <FaPlusCircle /> New Request
+            <BsPlusCircleFill /> New Request
           </Link>
         </div>
       </div>
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-2.5 mb-4" role="alert">
-          <FaCheckCircle className="me-2" /> {feedback}
+          <BsCheckCircleFill className="me-2" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
 
       {loading ? (
-        <div className="text-center py-5">
-          <div className="spinner-border text-danger" role="status" />
-          <p className="text-muted small mt-2">Loading your requests...</p>
-        </div>
+        <SkeletonDashboard />
       ) : requests.length === 0 ? (
         <div className="bc-card p-5 bg-white text-center rounded-3 border">
           <h5 className="fw-bold text-dark">No Requests Found</h5>
@@ -89,7 +87,7 @@ const MyRequests = () => {
             const isEmergency = r.urgency === 'EMERGENCY';
             return (
               <div key={r.id} className="col-lg-6">
-                <div className={`bc-card p-4 bg-white h-100 d-flex flex-column ${isEmergency ? 'emergency-card-glow' : ''}`}>
+                <div className={`bc-card p-4 bg-white h-100 d-flex flex-column hover-lift-card ${isEmergency ? 'emergency-card-glow' : ''}`}>
                   <div className="d-flex justify-content-between align-items-start mb-3">
                     <div className="d-flex align-items-center gap-2">
                       <span className="blood-badge-pill" style={{ width: '44px', height: '44px', fontSize: '1.1rem' }}>
@@ -104,7 +102,7 @@ const MyRequests = () => {
                   </div>
 
                   <div className="small text-secondary mb-2">
-                    <FaHospital className="me-1 text-secondary" />
+                    <BsHospital className="me-1 text-secondary" />
                     <strong>{r.hospitalName}</strong>, {r.city}{r.state ? `, ${r.state}` : ''}
                   </div>
 
@@ -123,13 +121,13 @@ const MyRequests = () => {
                         title="Delete Request"
                         onClick={() => handleDelete(r.id)}
                       >
-                        <FaTrash size={12} />
+                        <BsTrashFill size={12} />
                       </button>
                       <Link
                         to={`/requests/${r.id}`}
                         className="btn btn-sm btn-blood fw-bold px-3 d-flex align-items-center gap-1"
                       >
-                        View Details & Donors <FaArrowRight size={10} />
+                        View Details & Donors <BsArrowRight size={10} />
                       </Link>
                     </div>
                   </div>

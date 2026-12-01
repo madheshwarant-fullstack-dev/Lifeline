@@ -46,7 +46,7 @@ def update_donor_profile(user_id: str, data: dict):
     
     # Fields allowed to update in donor record
     allowed_donor_fields = [
-        "name", "phone", "state", "city", "district", "pinCode", "address", "emergencyContact",
+        "name", "phone", "state", "city", "village", "district", "pinCode", "address", "emergencyContact",
         "availability", "gender", "dateOfBirth", "bloodGroup",
         "lastDonationDate", "currentDonationLocation", "matchingLocationPreference",
         "shareLocationForMatching", "notificationsEnabled", "lat", "lng"
@@ -58,7 +58,7 @@ def update_donor_profile(user_id: str, data: dict):
     for f in allowed_donor_fields:
         if f in data:
             update_donor[f] = data[f]
-            if f in ["name", "phone", "state", "city", "address", "district", "pinCode", "gender", "dateOfBirth", "bloodGroup", "lat", "lng"]:
+            if f in ["name", "phone", "state", "city", "village", "address", "district", "pinCode", "gender", "dateOfBirth", "bloodGroup", "lat", "lng"]:
                 update_user[f] = data[f]
 
     db.donors.update_one({"userId": str(user_id)}, {"$set": update_donor})
@@ -75,7 +75,8 @@ def sanitize_public_donor(donor_serialized: dict) -> dict:
     if raw_phone and len(raw_phone) >= 7:
         d["phone"] = raw_phone[:6] + " •••••"
     d["isPhoneMasked"] = True
-    d["address"] = f"{d.get('city', '')}, {d.get('state', '')}".strip(", ")
+    loc_parts = [p for p in [d.get('village'), d.get('city'), d.get('state')] if p]
+    d["address"] = ", ".join(loc_parts)
     d["emergencyContact"] = None
     d.pop("lat", None)
     d.pop("lng", None)
@@ -419,7 +420,16 @@ def search_donors(filters: dict, is_admin: bool = False):
         query["state"] = {"$regex": f"^{state.strip()}$", "$options": "i"}
 
     city = filters.get("city")
-    if city and city.strip():
+    village = filters.get("village")
+    if village and village.strip():
+        v_rgx = {"$regex": f"^{village.strip()}$", "$options": "i"}
+        v_partial = {"$regex": village.strip(), "$options": "i"}
+        query["$or"] = [
+            {"village": v_rgx},
+            {"city": v_rgx},
+            {"address": v_partial}
+        ]
+    elif city and city.strip():
         query["city"] = {"$regex": f"^{city.strip()}$", "$options": "i"}
         
     availability = filters.get("availability")
@@ -439,7 +449,9 @@ def search_donors(filters: dict, is_admin: bool = False):
         query["$or"] = [
             {"name": search_rgx},
             {"city": search_rgx},
-            {"state": search_rgx}
+            {"state": search_rgx},
+            {"village": search_rgx},
+            {"address": search_rgx}
         ]
 
     donors = list(db.donors.find(query).sort("createdAt", -1).limit(100))
@@ -897,16 +909,26 @@ def get_donor_medical_review_for_requester(donor_id: str, user: dict, request_id
     Authorized Admins receive complete profile including medications, history, and complications.
     """
     db = get_db()
-    try:
+    donor = None
+    if ObjectId.is_valid(donor_id):
         donor = db.donors.find_one({"_id": ObjectId(donor_id)})
-    except Exception:
+    if not donor:
         donor = db.donors.find_one({"userId": str(donor_id)})
+    if not donor and ObjectId.is_valid(donor_id):
+        donor = db.donors.find_one({"userId": ObjectId(donor_id)})
         
     if not donor:
         return None, "Donor not found.", 404
 
     d_id = str(donor["_id"])
-    prof = db.donor_medical_profiles.find_one({"donorId": d_id})
+    u_id = str(donor.get("userId", ""))
+    prof = db.donor_medical_profiles.find_one({
+        "$or": [
+            {"donorId": d_id},
+            {"userId": u_id},
+            {"donorId": u_id}
+        ]
+    })
     
     completed_donations = db.donations.count_documents({
         "donorId": d_id,

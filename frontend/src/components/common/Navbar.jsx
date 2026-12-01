@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
 import { 
@@ -10,7 +10,8 @@ import {
   BsPlusCircle, 
   BsGraphUp, 
   BsList, 
-  BsXLg 
+  BsXLg,
+  BsHeartFill
 } from 'react-icons/bs';
 
 const Navbar = () => {
@@ -18,8 +19,18 @@ const Navbar = () => {
   const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
   const [showNotifications, setShowNotifications] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const notifRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Close notifications dropdown on outside click
   useEffect(() => {
@@ -68,97 +79,131 @@ const Navbar = () => {
     setShowNotifications(false);
   };
 
+  const handleHowItWorksClick = (e) => {
+    closeMenus();
+    if (location.pathname === '/') {
+      e.preventDefault();
+      const el = document.getElementById('how-it-works');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
-    <header className="sticky-top navbar-custom shadow-sm">
-      <nav className="navbar navbar-expand-lg py-2">
+    <header 
+      className={`sticky-top ${scrolled ? 'navbar-scrolled-header' : 'bg-white'} py-2.5 border-bottom`}
+      style={{
+        zIndex: 1040,
+        backgroundColor: '#FFFFFF',
+        borderColor: 'var(--warm-border, #EFE9E1)',
+        transition: 'background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease'
+      }}
+    >
+      <nav className="navbar navbar-expand-lg py-0">
         <div className="container">
           {/* Brand Logo */}
-          <Link to="/" className="navbar-brand d-flex align-items-center gap-2 text-decoration-none" onClick={closeMenus}>
+          <Link to="/" className="navbar-brand d-flex align-items-center gap-2.5 text-decoration-none" onClick={closeMenus}>
             <span className="brand-logo-badge">
-              <BsDropletFill />
+              <BsDropletFill size={18} />
             </span>
             <div className="d-flex flex-column">
-              <span className="fw-bolder fs-4 text-dark lh-1" style={{ letterSpacing: '-0.5px' }}>
-                Life<span className="text-danger">Line</span>
-              </span>
-              <small className="text-muted fw-semibold" style={{ fontSize: '10px', letterSpacing: '0.5px' }}>
-                EMERGENCY DONOR NETWORK
+              <div className="d-flex align-items-center gap-1.5">
+                <span className="fw-bold fs-5 text-dark lh-1" style={{ letterSpacing: '-0.02em' }}>
+                  LIFE<span className="text-danger">LINE</span>
+                </span>
+                <span className="badge bg-danger-subtle text-danger border border-danger-subtle rounded-1 py-0 px-1.5" style={{ fontSize: '9px', fontWeight: 700 }}>
+                  LIVE
+                </span>
+              </div>
+              <small className="text-muted fw-semibold" style={{ fontSize: '9.5px', letterSpacing: '0.04em' }}>
+                BLOOD DONOR &amp; EMERGENCY NETWORK
               </small>
             </div>
           </Link>
 
           {/* Mobile Toggle */}
           <button
-            className="navbar-toggler border-0 shadow-none p-1.5"
+            className="navbar-toggler border-0 shadow-none p-1.5 d-lg-none d-inline-flex align-items-center justify-content-center"
             type="button"
+            style={{ minWidth: '44px', minHeight: '44px' }}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <BsXLg size={18} /> : <BsList size={22} />}
+            {mobileMenuOpen ? <BsXLg size={18} /> : <BsList size={24} />}
           </button>
 
-          {/* Links */}
+          {/* Navigation Links */}
           <div className={`collapse navbar-collapse ${mobileMenuOpen ? 'show' : ''}`} id="mainNavbar">
-            <ul className="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+            <ul className="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
               <li className="nav-item">
-                <NavLink to="/" className="nav-link px-2 fw-medium" end onClick={closeMenus}>
+                <NavLink to="/" className="nav-link px-2.5 fw-medium" end onClick={closeMenus}>
                   Home
                 </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink to="/find-donors" className="nav-link px-2 fw-bold text-danger" onClick={closeMenus}>
-                  Find Blood
+                <NavLink to="/find-donors" className="nav-link px-2.5 fw-semibold" style={{ color: 'var(--bc-primary)' }} onClick={closeMenus}>
+                  Find Donors
                 </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink to="/hospital-info" className="nav-link px-2 fw-medium" onClick={closeMenus}>
+                <NavLink to="/how-it-works" className="nav-link px-2.5 fw-medium" onClick={closeMenus}>
+                  How It Works
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink to="/hospital-info" className="nav-link px-2.5 fw-medium" onClick={closeMenus}>
                   Hospital Info
                 </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink to="/about" className="nav-link px-2 fw-medium" onClick={closeMenus}>
+                <NavLink to="/about" className="nav-link px-2.5 fw-medium" onClick={closeMenus}>
                   About
                 </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink to="/contact" className="nav-link px-2 fw-medium" onClick={closeMenus}>
+                <NavLink to="/contact" className="nav-link px-2.5 fw-medium" onClick={closeMenus}>
                   Contact
                 </NavLink>
               </li>
 
-              {/* Role specific links in nav */}
+              {/* Role specific quick action */}
               {isAuthenticated && user?.role === 'DONOR' && (
                 <li className="nav-item">
-                  <NavLink to="/donor/available-requests" className="nav-link px-2 fw-semibold text-danger" onClick={closeMenus}>
+                  <NavLink to="/donor/available-requests" className="nav-link px-2.5 fw-semibold text-danger" onClick={closeMenus}>
                     Available Requests
                   </NavLink>
                 </li>
               )}
               {isAuthenticated && (user?.role === 'REQUESTER' || user?.role === 'HOSPITAL') && (
                 <li className="nav-item">
-                  <NavLink to="/requester/create-request" className="nav-link px-2 fw-semibold text-danger d-flex align-items-center gap-1" onClick={closeMenus}>
+                  <NavLink to="/requester/create-request" className="nav-link px-2.5 fw-semibold text-danger d-flex align-items-center gap-1.5" onClick={closeMenus}>
                     <BsPlusCircle size={13} /> Request Blood
                   </NavLink>
                 </li>
               )}
             </ul>
 
-            {/* Right Side: Auth / Notifications / User */}
-            <div className="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            {/* Right Side: Authentication / Notifications / Action CTA */}
+            <div className="d-flex align-items-center gap-2.5 mt-3 mt-lg-0">
               {isAuthenticated ? (
                 <>
                   {/* Notification Center */}
                   <div className="position-relative" ref={notifRef}>
                     <button
-                      className="btn btn-light rounded-circle p-2 position-relative border"
+                      className="btn btn-light rounded-circle p-0 position-relative border d-inline-flex align-items-center justify-content-center"
                       type="button"
+                      style={{ width: '40px', height: '40px' }}
                       onClick={() => setShowNotifications(!showNotifications)}
                       aria-label="Notifications"
                     >
                       <BsBell size={16} className="text-secondary" />
                       {unreadCount > 0 && (
-                        <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '10px' }}>
+                        <span 
+                          className="position-absolute top-0 start-100 translate-middle badge rounded-pill live-pulse-badge shadow-xs" 
+                          style={{ background: 'var(--bc-primary)', fontSize: '10px' }}
+                        >
                           {unreadCount > 9 ? '9+' : unreadCount}
                         </span>
                       )}
@@ -167,7 +212,7 @@ const Navbar = () => {
                     {/* Notification Dropdown */}
                     {showNotifications && (
                       <div 
-                        className="position-absolute end-0 mt-2 bg-white rounded-3 shadow-lg border p-0"
+                        className="position-absolute end-0 mt-2 bg-white rounded-3 shadow-lg border p-0 notification-dropdown-enter"
                         style={{ width: '320px', zIndex: 1050 }}
                       >
                         <div className="p-3 border-bottom d-flex justify-content-between align-items-center">
@@ -221,7 +266,11 @@ const Navbar = () => {
                   </div>
 
                   {/* Dashboard Shortcut Button */}
-                  <Link to={getDashboardLink()} className="btn btn-outline-danger btn-sm rounded-pill fw-semibold px-3 d-flex align-items-center gap-1" onClick={closeMenus}>
+                  <Link 
+                    to={getDashboardLink()} 
+                    className="btn btn-outline-danger btn-sm rounded-pill fw-semibold px-3 d-flex align-items-center gap-1.5" 
+                    onClick={closeMenus}
+                  >
                     <BsGraphUp size={13} />
                     <span>Dashboard</span>
                   </Link>
@@ -234,7 +283,7 @@ const Navbar = () => {
                       data-bs-toggle="dropdown"
                       aria-expanded="false"
                     >
-                      <BsPersonCircle className="text-danger" size={18} />
+                      <BsPersonCircle style={{ color: 'var(--bc-primary)' }} size={18} />
                       <span className="fw-semibold small text-truncate" style={{ maxWidth: '100px' }}>
                         {user.name.split(' ')[0]}
                       </span>
@@ -273,11 +322,20 @@ const Navbar = () => {
                 </>
               ) : (
                 <>
-                  <Link to="/login" className="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold" onClick={closeMenus}>
+                  <Link 
+                    to="/login" 
+                    className="btn btn-warm-outline btn-sm px-3 py-1.5 fw-semibold" 
+                    onClick={closeMenus}
+                  >
                     Login
                   </Link>
-                  <Link to="/register" className="btn btn-danger btn-sm rounded-pill px-3.5 fw-semibold shadow-sm" onClick={closeMenus}>
-                    Register
+                  <Link 
+                    to="/register" 
+                    className="btn btn-warm-crimson btn-sm px-3.5 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5" 
+                    onClick={closeMenus}
+                  >
+                    <BsHeartFill size={11} />
+                    <span>Become a Donor</span>
                   </Link>
                 </>
               )}
@@ -290,3 +348,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+ 

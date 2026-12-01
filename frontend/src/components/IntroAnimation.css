@@ -1,0 +1,171 @@
+/* ==========================================================================
+   LIFELINE - CINEMATIC FULL-SCREEN INTRO ANIMATION
+   Plays Blood_droplet_forms_LIFELINE_text_dc0a0d9d_t0-6.mp4 full-screen,
+   masks out the bottom-right corner watermark, and transitions smoothly
+   into the existing Lifeline homepage.
+   ========================================================================== */
+
+.lifeline-intro-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.lifeline-intro-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.lifeline-intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #eed4ce;
+}
+
+.lifeline-intro-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lifeline-intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Subtle warm crimson edge vignette */
+.lifeline-intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 86% 86% at 50% 50%,
+    transparent 62%,
+    rgba(186, 26, 26, 0.06) 88%,
+    rgba(130, 20, 20, 0.14) 100%
+  );
+}
+
+/* Softly cover and blend the bottom-right corner watermark into the blush floor */
+.lifeline-intro-watermark-mask {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 170px;
+  height: 120px;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: radial-gradient(
+    ellipse 85% 85% at 70% 66%,
+    rgba(237, 211, 205, 0.96) 0%,
+    rgba(237, 211, 205, 0.9) 45%,
+    rgba(237, 211, 205, 0.45) 70%,
+    transparent 94%
+  );
+}
+
+/* Bottom-right Skip Intro button */
+.lifeline-intro-skip-btn {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right, 24px));
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(158, 27, 27, 0.25);
+  background: rgba(255, 246, 245, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #7f1d1d;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lifeline-intro-overlay.is-exiting .lifeline-intro-skip-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lifeline-intro-skip-btn:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.28);
+}
+
+.lifeline-intro-skip-btn:focus-visible {
+  outline: 3px solid #b91c1c;
+  outline-offset: 3px;
+}
+
+/* Smooth reveal for the existing homepage without layout shift or flash */
+.lifeline-homepage-shell {
+  transform-origin: center center;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.lifeline-homepage-shell.is-hidden {
+  opacity: 0;
+  transform: scale(0.96);
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.lifeline-homepage-shell.is-settled {
+  will-change: auto;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lifeline-intro-overlay,
+  .lifeline-homepage-shell {
+    transition: none !important;
+  }
+
+  .lifeline-homepage-shell.is-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -33,6 +33,7 @@ def list_donors():
         "bloodGroup": request.args.get('bloodGroup'),
         "state": request.args.get('state'),
         "city": request.args.get('city'),
+        "village": request.args.get('village'),
         "availability": request.args.get('availability'),
         "verificationStatus": request.args.get('verificationStatus'),
         "search": request.args.get('search')
@@ -47,6 +48,7 @@ def search_donor_endpoint():
         "bloodGroup": request.args.get('bloodGroup'),
         "state": request.args.get('state'),
         "city": request.args.get('city'),
+        "village": request.args.get('village'),
         "availability": request.args.get('availability'),
         "verificationStatus": request.args.get('verificationStatus'),
         "search": request.args.get('search')

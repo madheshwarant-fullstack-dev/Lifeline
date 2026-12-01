@@ -8,8 +8,8 @@ from datetime import datetime, timezone
 from database.connection import get_db
 from services.auth_service import register_user
 from services.matching_service import haversine_distance_km, calculate_match_score, find_matched_donors_for_request
-from services.donor_service import update_donor_profile, get_donor_by_user_id
-from services.request_service import create_blood_request
+from services.donor_service import update_donor_profile, get_donor_by_user_id, search_donors
+from services.request_service import create_blood_request, get_blood_requests
 
 class TestLocationAndHospitalFeatures(unittest.TestCase):
     @classmethod
@@ -145,6 +145,58 @@ class TestLocationAndHospitalFeatures(unittest.TestCase):
         self.assertIsNotNone(req_res2)
         self.assertEqual(req_res2["bloodGroup"], "B+")
         self.assertEqual(req_res2["unitsRequired"], 2)
+
+    def test_05_village_donor_search_and_request_creation(self):
+        ts = int(datetime.now().timestamp())
+        village_name = f"Sriperumbudur Rural {ts}"
+        
+        # 1. Register a rural donor with village
+        reg_res, reg_err = register_user({
+            "name": f"Rural Donor {ts}",
+            "email": f"rural_{ts}@bloodconnect.org",
+            "phone": "+91 97777 44444",
+            "password": "Password123!",
+            "role": "DONOR",
+            "bloodGroup": "O+",
+            "state": "Tamil Nadu",
+            "city": "Kanchipuram",
+            "village": village_name
+        })
+        self.assertIsNone(reg_err)
+        self.assertIsNotNone(reg_res)
+        user_id = str(reg_res["user"]["id"])
+
+        # 2. Search donors using exact village filter
+        village_results = search_donors({"village": village_name})
+        matched_donor = next((d for d in village_results if d.get("userId") == user_id or str(d.get("_id")) == str(reg_res["user"].get("id"))), None)
+        self.assertIsNotNone(matched_donor, "Donor should be matched when filtering by village")
+
+        # 3. Search donors using generic search keyword
+        keyword_results = search_donors({"search": f"Sriperumbudur Rural {ts}"})
+        self.assertTrue(any(d.get("userId") == user_id for d in keyword_results), "Donor should be matched via search keyword matching village")
+
+        # 4. Create blood request targeting this village
+        user_doc = self.db.users.find_one({"_id": reg_res["user"].get("_id")})
+        if not user_doc:
+            from bson import ObjectId
+            user_doc = self.db.users.find_one({"_id": ObjectId(user_id)})
+
+        req_res, req_err = create_blood_request(user_doc, {
+            "bloodGroup": "O+",
+            "unitsRequired": 1,
+            "hospitalName": "Sriperumbudur Primary Health Centre",
+            "village": village_name,
+            "state": "Tamil Nadu",
+            "requiredDate": "2026-11-30"
+        })
+        self.assertIsNone(req_err)
+        self.assertIsNotNone(req_res)
+        self.assertEqual(req_res.get("village"), village_name)
+
+        # 5. Retrieve requests filtering by village
+        reqs = get_blood_requests({"village": village_name})
+        self.assertTrue(len(reqs) >= 1)
+        self.assertEqual(reqs[0]["village"], village_name)
 
 if __name__ == "__main__":
     unittest.main()

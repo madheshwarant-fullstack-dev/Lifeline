@@ -1,0 +1,548 @@
+/* ==========================================================================
+   LIFELINE - INTRO SPLASH OVERLAY & PRELOADER
+   Plays the brand blood-drop falling and splashing video with
+   live progress bar, clinical telemetry, ECG heartbeat pulse,
+   and a seamless liquid transition into the platform.
+   ========================================================================== */
+
+.lifeline-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #07080a;
+  color: #ffffff;
+  padding: 1.5rem;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+  overflow: hidden;
+  user-select: none;
+}
+
+.lifeline-intro-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+/* Background ambient radial glow */
+.lifeline-intro-ambient-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  opacity: 0.18;
+  z-index: 1;
+}
+
+.lifeline-intro-ambient-glow.glow-top {
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #ba1a1a 0%, transparent 70%);
+}
+
+.lifeline-intro-ambient-glow.glow-bottom {
+  bottom: -220px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #e63946 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.lifeline-intro-header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.5rem;
+  animation: introFadeDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lifeline-intro-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lifeline-intro-logo-drop {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ba1a1a 0%, #e63946 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(186, 26, 26, 0.55);
+  animation: introPulse 2s ease-in-out infinite;
+}
+
+@keyframes introPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 16px rgba(186, 26, 26, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 24px rgba(230, 57, 70, 0.75);
+  }
+}
+
+.lifeline-intro-brand-title {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.lifeline-intro-brand-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(186, 26, 26, 0.22);
+  color: #ff8a8a;
+  border: 1px solid rgba(186, 26, 26, 0.45);
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  display: none;
+}
+
+@media (min-width: 576px) {
+  .lifeline-intro-brand-pill {
+    display: inline-block;
+  }
+}
+
+.lifeline-intro-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lifeline-intro-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lifeline-intro-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.lifeline-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lifeline-intro-btn:hover {
+  background: var(--warm-crimson, #ba1a1a);
+  border-color: var(--warm-crimson, #ba1a1a);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px rgba(186, 26, 26, 0.4);
+}
+
+/* ==========================================================================
+   CENTER VIDEO STAGE
+   ========================================================================== */
+
+.lifeline-intro-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  max-width: 900px;
+}
+
+.lifeline-intro-video-card {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 9;
+  max-height: 58vh;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #000000;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(186, 26, 26, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: introCardScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes introCardScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lifeline-intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lifeline-watermark-mask {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 15%;
+  height: 22%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse 85% 85% at 64% 58%,
+    #0b0c0e 0%,
+    #0b0c0e 48%,
+    rgba(11, 12, 14, 0.85) 68%,
+    transparent 92%
+  );
+}
+
+.lifeline-intro-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 65%,
+    rgba(7, 8, 10, 0.4) 100%
+  );
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   END-OF-VIDEO BURST & SHOCKWAVE ANIMATIONS
+   ========================================================================== */
+
+.lifeline-intro-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 220, 220, 0.7) 25%,
+    rgba(186, 26, 26, 0.35) 60%,
+    transparent 85%
+  );
+  will-change: opacity, transform;
+}
+
+.lifeline-intro-overlay.is-exiting .lifeline-intro-flash {
+  animation: lifelineFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lifelineFlash {
+  0% { opacity: 0; transform: scale(0.6); }
+  25% { opacity: 0.95; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+.lifeline-intro-blood-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  background: radial-gradient(
+    circle,
+    rgba(230, 57, 70, 0.6) 0%,
+    rgba(186, 26, 26, 0.4) 45%,
+    transparent 75%
+  );
+  box-shadow: 0 0 60px 20px rgba(186, 26, 26, 0.35);
+}
+
+.lifeline-intro-overlay.is-exiting .lifeline-intro-blood-ripple {
+  animation: lifelineRipple 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lifelineRipple {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+  55% { opacity: 0.75; transform: translate(-50%, -50%) scale(6); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(10); }
+}
+
+.lifeline-intro-splash-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  border: 3px solid rgba(230, 57, 70, 0.9);
+  box-shadow: 0 0 30px rgba(230, 57, 70, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%) scale(0.15);
+}
+
+.lifeline-intro-overlay.is-exiting .lifeline-intro-splash-ring {
+  animation: lifelineRing 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lifelineRing {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.15); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(9); }
+}
+
+.lifeline-splash-droplets {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.lifeline-splash-droplet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size, 12px);
+  height: var(--size, 12px);
+  margin-left: calc(var(--size, 12px) / -2);
+  margin-top: calc(var(--size, 12px) / -2);
+  border-radius: 50% 50% 50% 4px;
+  background: radial-gradient(circle at 30% 30%, #ff6b6b 0%, #d62828 55%, #8b0000 100%);
+  box-shadow: 0 0 12px rgba(230, 57, 70, 0.7);
+  opacity: 0;
+  transform: rotate(var(--angle, 0deg)) translateY(0) scale(0.4);
+}
+
+.lifeline-intro-overlay.is-exiting .lifeline-splash-droplet {
+  animation: dropletBurst 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dropletBurst {
+  0% { opacity: 0.95; transform: rotate(var(--angle, 0deg)) translateY(-10px) scale(0.5); }
+  50% { opacity: 0.9; transform: rotate(var(--angle, 0deg)) translateY(calc(var(--dist, 220px) * -0.7)) scale(1.1); }
+  100% { opacity: 0; transform: rotate(var(--angle, 0deg)) translateY(calc(var(--dist, 220px) * -1)) scale(0.3); }
+}
+
+/* ==========================================================================
+   FOOTER TELEMETRY & LOADING PROGRESS BAR
+   ========================================================================== */
+
+.lifeline-intro-footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 680px;
+  padding-bottom: 0.75rem;
+  animation: introFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lifeline-loading-card {
+  background: rgba(18, 19, 24, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 1.15rem 1.4rem;
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+}
+
+.lifeline-loading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.lifeline-loading-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  overflow: hidden;
+}
+
+.lifeline-loading-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--warm-crimson, #ba1a1a);
+  box-shadow: 0 0 8px #ba1a1a;
+  animation: dotPulse 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.lifeline-loading-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f1f1f1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: statusFade 0.3s ease;
+}
+
+@keyframes statusFade {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.lifeline-loading-counter {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ff8a8a;
+  letter-spacing: 0.02em;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* Glowing Progress Track */
+.lifeline-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.lifeline-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ba1a1a 0%, #e63946 60%, #ff6b6b 100%);
+  border-radius: 9999px;
+  transition: width 0.15s ease-out;
+  box-shadow: 0 0 12px rgba(230, 57, 70, 0.8);
+  position: relative;
+}
+
+.lifeline-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  background: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+.lifeline-loading-subrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lifeline-loading-caption {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.lifeline-ecg-wave {
+  color: rgba(230, 57, 70, 0.75);
+  display: flex;
+  align-items: center;
+  animation: ecgPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ecgPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(230, 57, 70, 0.8)); }
+}
+
+@keyframes introFadeDown {
+  0% { opacity: 0; transform: translateY(-16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introFadeUp {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   APP REVEAL
+   ========================================================================== */
+
+.lifeline-app-shell {
+  transform-origin: center top;
+}
+
+.lifeline-app-shell.is-behind-intro {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.lifeline-app-shell.is-revealing {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}

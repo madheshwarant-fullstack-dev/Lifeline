@@ -1,10 +1,22 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { BLOOD_GROUPS, INDIAN_STATES, DEFAULT_STATE, DEFAULT_CITY, getCitiesByState } from '../../utils/constants';
-import { FaTint, FaUser, FaEnvelope, FaPhone, FaLock, FaExclamationCircle } from 'react-icons/fa';
+import { 
+  BsDropletFill, 
+  BsPersonFill, 
+  BsEnvelopeFill, 
+  BsTelephoneFill, 
+  BsLockFill, 
+  BsExclamationCircleFill,
+  BsEyeFill,
+  BsEyeSlashFill
+} from 'react-icons/bs';
 
 const Register = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -80,7 +92,7 @@ const Register = () => {
         <div className="text-center mb-4">
           <Link to="/" className="d-inline-flex align-items-center gap-2 text-decoration-none mb-2">
             <span className="brand-logo-badge">
-              <FaTint />
+              <BsDropletFill />
             </span>
             <span className="fw-bolder fs-3 text-dark">
               Life<span className="text-danger">Line</span>
@@ -90,13 +102,27 @@ const Register = () => {
           <p className="text-muted small">Join our network to donate blood or request emergency blood units</p>
         </div>
 
-        <div className="bc-card p-4 p-sm-5 bg-white shadow-sm">
-          {error && (
-            <div className="alert alert-danger d-flex align-items-center gap-2 small py-2.5 mb-4" role="alert">
-              <FaExclamationCircle className="flex-shrink-0" />
-              <div>{error}</div>
-            </div>
-          )}
+        <motion.div 
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="bc-card p-4 p-sm-5 bg-white shadow-sm hover-lift-card"
+        >
+          <AnimatePresence>
+            {error && (
+              <motion.div 
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2 }}
+                className="alert alert-danger d-flex align-items-center gap-2 small py-2.5 mb-4" 
+                role="alert"
+              >
+                <BsExclamationCircleFill className="flex-shrink-0" />
+                <div>{error}</div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <form onSubmit={handleRegister}>
             {/* Role Selection */}
@@ -156,7 +182,7 @@ const Register = () => {
                 </label>
                 <div className="input-group">
                   <span className="input-group-text bg-light text-muted border-end-0">
-                    <FaUser size={13} />
+                    <BsPersonFill size={13} />
                   </span>
                   <input
                     type="text"
@@ -175,7 +201,7 @@ const Register = () => {
                 <label className="form-label small fw-bold text-secondary">Email Address</label>
                 <div className="input-group">
                   <span className="input-group-text bg-light text-muted border-end-0">
-                    <FaEnvelope size={13} />
+                    <BsEnvelopeFill size={13} />
                   </span>
                   <input
                     type="email"
@@ -194,7 +220,7 @@ const Register = () => {
                 <label className="form-label small fw-bold text-secondary">Phone Number</label>
                 <div className="input-group">
                   <span className="input-group-text bg-light text-muted border-end-0">
-                    <FaPhone size={13} />
+                    <BsTelephoneFill size={13} />
                   </span>
                   <input
                     type="tel"
@@ -331,17 +357,26 @@ const Register = () => {
                 <label className="form-label small fw-bold text-secondary">Password</label>
                 <div className="input-group">
                   <span className="input-group-text bg-light text-muted border-end-0">
-                    <FaLock size={13} />
+                    <BsLockFill size={13} />
                   </span>
                   <input
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     name="password"
                     required
-                    className="form-control border-start-0"
+                    className="form-control border-start-0 border-end-0"
                     placeholder="Min 6 characters"
                     value={formData.password}
                     onChange={handleChange}
                   />
+                  <button
+                    type="button"
+                    className="input-group-text bg-white text-muted border-start-0 cursor-pointer"
+                    onClick={() => setShowPassword(!showPassword)}
+                    title={showPassword ? 'Hide password' : 'Show password'}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <BsEyeSlashFill size={14} /> : <BsEyeFill size={14} />}
+                  </button>
                 </div>
               </div>
 
@@ -350,17 +385,26 @@ const Register = () => {
                 <label className="form-label small fw-bold text-secondary">Confirm Password</label>
                 <div className="input-group">
                   <span className="input-group-text bg-light text-muted border-end-0">
-                    <FaLock size={13} />
+                    <BsLockFill size={13} />
                   </span>
                   <input
-                    type="password"
+                    type={showConfirmPassword ? 'text' : 'password'}
                     name="confirmPassword"
                     required
-                    className="form-control border-start-0"
+                    className="form-control border-start-0 border-end-0"
                     placeholder="Re-enter password"
                     value={formData.confirmPassword}
                     onChange={handleChange}
                   />
+                  <button
+                    type="button"
+                    className="input-group-text bg-white text-muted border-start-0 cursor-pointer"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    title={showConfirmPassword ? 'Hide password' : 'Show password'}
+                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showConfirmPassword ? <BsEyeSlashFill size={14} /> : <BsEyeFill size={14} />}
+                  </button>
                 </div>
               </div>
             </div>
@@ -395,7 +439,7 @@ const Register = () => {
               )}
             </button>
           </form>
-        </div>
+        </motion.div>
 
         <div className="text-center mt-3">
           <span className="text-muted small">Already registered with Lifeline? </span>

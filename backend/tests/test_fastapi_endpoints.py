@@ -146,12 +146,41 @@ def run_api_verification():
     notifs = res.json()["data"]
     print(f"[PASS] 13. Notifications: User has {len(notifs['notifications'])} notifications.")
 
-    # 14. Clean up test data
+    # 14. Test New REST Aliases (/api/blood-requests, /api/analytics, /api/users, /api/locations)
+    # 14A. Test /api/blood-requests
+    res = client.get("/api/blood-requests")
+    assert res.status_code == 200, f"/api/blood-requests failed: {res.text}"
+    print(f"[PASS] 14A. REST Alias /api/blood-requests (GET): Returned {len(res.json()['data'])} requests.")
+
+    res = client.get(f"/api/blood-requests/{req_id}")
+    assert res.status_code == 200, f"/api/blood-requests/{req_id} failed: {res.text}"
+    assert res.json()["data"]["id"] == req_id
+    print(f"[PASS] 14B. REST Alias /api/blood-requests/{req_id} (GET): Request verified.")
+
+    # 14B. Test /api/analytics
+    res = client.get("/api/analytics")
+    assert res.status_code == 200, f"/api/analytics failed: {res.text}"
+    analytics_data = res.json()["data"]
+    assert "bloodGroupBreakdown" in analytics_data and "statusBreakdown" in analytics_data
+    print(f"[PASS] 14C. /api/analytics: Telemetry returned with fulfillmentRate={analytics_data['fulfillmentRate']}%.")
+
+    # 14C. Test /api/users/me
+    res = client.get("/api/users/me", headers=headers)
+    assert res.status_code == 200, f"/api/users/me failed: {res.text}"
+    assert res.json()["data"]["email"] == donor_email
+    print(f"[PASS] 14D. /api/users/me (GET): User profile verified.")
+
+    # 14D. Test /api/locations/hospitals
+    res = client.get("/api/locations/hospitals")
+    assert res.status_code == 200, f"/api/locations/hospitals failed: {res.text}"
+    print(f"[PASS] 14E. /api/locations/hospitals: Found {len(res.json()['data'])} active radar hospitals.")
+
+    # 15. Clean up test data
     db = get_db()
     db.blood_requests.delete_one({"_id": ObjectId(req_id)})
     db.donors.delete_many({"userId": donor_user_id})
     db.users.delete_one({"_id": ObjectId(donor_user_id)})
-    print("[PASS] 14. Test records cleaned up successfully.")
+    print("[PASS] 15. Test records cleaned up successfully.")
 
     print("=" * 65)
     print("ALL FASTAPI & MONGODB INTEGRATION TESTS PASSED SUCCESSFULLY!")

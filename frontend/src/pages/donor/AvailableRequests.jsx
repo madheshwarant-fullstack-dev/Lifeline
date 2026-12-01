@@ -7,19 +7,21 @@ import StatusBadge from '../../components/common/StatusBadge';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
 import DonorLiveTrackingCard from '../../components/donor/DonorLiveTrackingCard';
+import { SkeletonDonorCard } from '../../components/common/LoadingSkeleton';
+import TiltCard from '../../components/3d/TiltCard';
 import { 
-  FaFilter, 
-  FaSearch, 
-  FaHospital, 
-  FaMapMarkerAlt, 
-  FaCheck, 
-  FaTimes, 
-  FaCalendarAlt, 
-  FaCheckCircle, 
-  FaHeartbeat, 
-  FaPhoneAlt, 
-  FaArrowRight 
-} from 'react-icons/fa';
+  BsFilter, 
+  BsSearch, 
+  BsHospital, 
+  BsGeoAltFill, 
+  BsCheckLg, 
+  BsXLg, 
+  BsCalendarFill, 
+  BsCheckCircleFill, 
+  BsHeartPulseFill, 
+  BsTelephoneFill, 
+  BsArrowRight 
+} from 'react-icons/bs';
 
 const AvailableRequests = () => {
   const [requests, setRequests] = useState([]);
@@ -89,7 +91,7 @@ const AvailableRequests = () => {
         <div className="alert alert-info alert-dismissible fade show small py-3 mb-4 shadow-sm border-0 border-start border-primary border-4" role="alert">
           <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
             <div className="d-flex align-items-center gap-2">
-              <FaCheckCircle className="text-primary flex-shrink-0 fs-5" /> 
+              <BsCheckCircleFill className="text-primary flex-shrink-0 fs-5" /> 
               <span>{feedback}</span>
             </div>
             {lastAcceptedId && (
@@ -97,7 +99,7 @@ const AvailableRequests = () => {
                 to={`/donor/screening/${lastAcceptedId}`} 
                 className="btn btn-blood btn-sm fw-bold px-3 py-1.5 rounded-pill flex-shrink-0 d-inline-flex align-items-center gap-1 shadow-sm"
               >
-                <FaHeartbeat size={13} /> Proceed to Donation Screening &rarr;
+                <BsHeartPulseFill size={13} /> Proceed to Donation Screening &rarr;
               </Link>
             )}
           </div>
@@ -184,10 +186,7 @@ const AvailableRequests = () => {
 
       {/* Requests Grid */}
       {loading ? (
-        <div className="text-center py-5">
-          <div className="spinner-border text-danger" role="status" />
-          <p className="text-muted small mt-2">Searching available requests...</p>
-        </div>
+        <SkeletonDonorCard count={6} />
       ) : requests.length === 0 ? (
         <div className="p-5 bg-white text-center rounded-3 border">
           <h5 className="fw-bold text-dark">No Blood Requests Found</h5>
@@ -203,7 +202,13 @@ const AvailableRequests = () => {
 
             return (
               <div key={req.id} className="col-md-6 col-lg-4">
-                <div className={`bc-card p-3.5 h-100 d-flex flex-column ${isEmergency ? 'emergency-card-glow' : 'bg-white'}`}>
+                <TiltCard 
+                  maxTilt={5} 
+                  scale={1.02} 
+                  glowColor={isEmergency ? 'rgba(220, 38, 38, 0.35)' : 'rgba(198, 40, 40, 0.15)'}
+                  className="h-100"
+                >
+                  <div className={`bc-card p-3.5 h-100 d-flex flex-column ${isEmergency ? 'emergency-card-glow' : 'bg-white'}`}>
                   <div className="d-flex justify-content-between align-items-center mb-2">
                     <span className="blood-badge-pill" style={{ width: '44px', height: '44px', fontSize: '1.1rem' }}>
                       {req.bloodGroup}
@@ -213,21 +218,21 @@ const AvailableRequests = () => {
 
                   <h5 className="fw-bold text-dark mb-1">{req.patientName}</h5>
                   <div className="text-muted small mb-1.5 d-flex align-items-center gap-1.5">
-                    <FaHospital className="text-secondary flex-shrink-0" /> 
+                    <BsHospital className="text-secondary flex-shrink-0" /> 
                     <span className="text-truncate" title={req.hospitalName}>{req.hospitalName}</span>
                   </div>
                   <div className="text-muted small mb-1.5 d-flex align-items-center gap-1.5">
-                    <FaMapMarkerAlt className="text-danger flex-shrink-0" /> 
+                    <BsGeoAltFill className="text-danger flex-shrink-0" /> 
                     <span>{req.city}{req.state ? `, ${req.state}` : ''} • <strong className="text-dark">{req.unitsRequired} unit(s) needed</strong></span>
                   </div>
                   <div className="text-muted small mb-2 d-flex align-items-center gap-1.5">
-                    <FaCalendarAlt className="text-secondary flex-shrink-0" /> Required Date: <strong className="text-dark">{req.requiredDate}</strong>
+                    <BsCalendarFill className="text-secondary flex-shrink-0" /> Required Date: <strong className="text-dark">{req.requiredDate}</strong>
                   </div>
 
                   {/* Coordination contact info */}
                   {(req.contactNumber || req.requesterPhone) && (
                     <div className="text-muted small mb-2 d-flex align-items-center gap-1.5">
-                      <FaPhoneAlt className="text-secondary flex-shrink-0" size={11} /> 
+                      <BsTelephoneFill className="text-secondary flex-shrink-0" size={11} /> 
                       <span>Coordination: <strong className="text-dark">{req.contactNumber || req.requesterPhone}</strong></span>
                     </div>
                   )}
@@ -250,7 +255,7 @@ const AvailableRequests = () => {
                           to={`/donor/screening/${req.id}`}
                           className="btn btn-sm btn-blood fw-bold w-100 d-flex align-items-center justify-content-center gap-1.5 shadow-sm py-2"
                         >
-                          <FaHeartbeat size={13} /> Proceed to Donation Screening
+                          <BsHeartPulseFill size={13} /> Proceed to Donation Screening
                         </Link>
                       </div>
                     ) : isScreeningSubmitted ? (
@@ -258,14 +263,14 @@ const AvailableRequests = () => {
                         to={`/donor/screening/${req.id}`}
                         className="btn btn-sm btn-outline-info fw-bold w-100 d-flex align-items-center justify-content-center gap-1.5 py-1.5"
                       >
-                        <FaCheckCircle size={12} /> Screening Submitted – Awaiting Review
+                        <BsCheckCircleFill size={12} /> Screening Submitted – Awaiting Review
                       </Link>
                     ) : isScheduled ? (
                       <Link
                         to={`/donor/screening/${req.id}`}
                         className="btn btn-sm btn-outline-success fw-bold w-100 d-flex align-items-center justify-content-center gap-1.5 py-1.5"
                       >
-                        <FaCheckCircle size={12} /> Medically Cleared – Coordination
+                        <BsCheckCircleFill size={12} /> Medically Cleared – Coordination
                       </Link>
                     ) : (
                       <div className="d-flex gap-2">
@@ -274,7 +279,7 @@ const AvailableRequests = () => {
                           className="btn btn-sm btn-success fw-bold flex-grow-1 d-flex align-items-center justify-content-center gap-1.5 py-2 shadow-sm"
                           onClick={() => handleRespond(req.id, 'ACCEPT')}
                         >
-                          <FaCheck size={12} /> Accept Request
+                          <BsCheckLg size={12} /> Accept Request
                         </button>
                         <button
                           type="button"
@@ -282,14 +287,15 @@ const AvailableRequests = () => {
                           onClick={() => handleRespond(req.id, 'REJECT')}
                           title="Decline"
                         >
-                          <FaTimes size={12} /> Decline
+                          <BsXLg size={12} /> Decline
                         </button>
                       </div>
                     )}
                   </div>
                 </div>
-              </div>
-            );
+              </TiltCard>
+            </div>
+          );
           })}
         </div>
       )}

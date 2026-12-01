@@ -6,20 +6,20 @@ import { useWebSocket } from '../../context/WebSocketContext';
 import UrgencyBadge from '../../components/common/UrgencyBadge';
 import StatusBadge from '../../components/common/StatusBadge';
 import DisclaimerAlert from '../../components/common/DisclaimerAlert';
-import { 
-  FaHospital, 
-  FaMapMarkerAlt, 
-  FaPhoneAlt, 
-  FaCalendarAlt, 
-  FaCheckCircle, 
-  FaTimesCircle, 
-  FaHeartbeat, 
-  FaSyncAlt, 
-  FaBroadcastTower,
-  FaShieldAlt,
-  FaExclamationTriangle,
-  FaArrowRight
-} from 'react-icons/fa';
+import {
+  BsHospital,
+  BsGeoAltFill,
+  BsTelephoneFill,
+  BsCalendarFill,
+  BsCheckCircleFill,
+  BsXCircleFill,
+  BsHeartPulseFill,
+  BsArrowRepeat,
+  BsBroadcast,
+  BsShieldCheck,
+  BsExclamationTriangleFill,
+  BsArrowRight
+} from 'react-icons/bs';
 
 const DonorEmergencyRequests = () => {
   const { connected, subscribe } = useWebSocket();
@@ -142,7 +142,7 @@ const DonorEmergencyRequests = () => {
           <div className="d-flex align-items-center gap-2 mb-1">
             <h2 className="fw-bold mb-0 text-dark">Emergency Blood Requests &amp; Invitations</h2>
             <span className={`badge rounded-pill ${connected ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'}`}>
-              <FaBroadcastTower size={10} className="me-1" />
+              <BsBroadcast size={10} className="me-1" />
               {connected ? 'Live Sync Active' : 'Connecting'}
             </span>
           </div>
@@ -156,21 +156,21 @@ const DonorEmergencyRequests = () => {
             className="btn btn-sm btn-light border rounded-pill d-inline-flex align-items-center gap-1.5 shadow-sm"
             onClick={loadData}
           >
-            <FaSyncAlt size={12} /> Refresh Alerts
+            <BsArrowRepeat size={12} /> Refresh Alerts
           </button>
         </div>
       </div>
 
       {feedback && (
         <div className="alert alert-success alert-dismissible fade show small py-2.5 mb-4 shadow-sm" role="alert">
-          <FaCheckCircle className="me-2 text-success" /> {feedback}
+          <BsCheckCircleFill className="me-2 text-success" /> {feedback}
           <button type="button" className="btn-close py-2.5" onClick={() => setFeedback('')} />
         </div>
       )}
 
       {errorMsg && (
         <div className="alert alert-danger alert-dismissible fade show small py-2.5 mb-4 shadow-sm" role="alert">
-          <FaExclamationTriangle className="me-2 text-danger" /> {errorMsg}
+          <BsExclamationTriangleFill className="me-2 text-danger" /> {errorMsg}
           <button type="button" className="btn-close py-2.5" onClick={() => setErrorMsg('')} />
         </div>
       )}
@@ -182,7 +182,7 @@ const DonorEmergencyRequests = () => {
         </div>
       ) : displayedRequests.length === 0 ? (
         <div className="bc-card p-5 bg-white text-center rounded-3 border">
-          <FaCheckCircle className="text-success mb-3" size={40} />
+          <BsCheckCircleFill className="text-success mb-3" size={40} />
           <h5 className="fw-bold text-dark">No Active Emergency Requests</h5>
           <p className="text-muted small mb-0" style={{ maxWidth: 500, margin: '0 auto' }}>
             There are currently no urgent blood requests matching your profile. Ensure your Live Location sharing is active so hospitals can alert you when critical needs arise.
@@ -229,7 +229,7 @@ const DonorEmergencyRequests = () => {
                     <div className="col-sm-6">
                       <span className="text-secondary d-block" style={{ fontSize: '11px' }}>Hospital / Facility:</span>
                       <strong className="text-dark d-flex align-items-center gap-1.5">
-                        <FaHospital className="text-secondary flex-shrink-0" /> {req.hospitalName}
+                        <BsHospital className="text-secondary flex-shrink-0" /> {req.hospitalName}
                       </strong>
                     </div>
 
@@ -243,7 +243,7 @@ const DonorEmergencyRequests = () => {
                     <div className="col-sm-6">
                       <span className="text-secondary d-block" style={{ fontSize: '11px' }}>Hospital Address &amp; Location:</span>
                       <span className="text-dark d-flex align-items-center gap-1.5">
-                        <FaMapMarkerAlt className="text-danger flex-shrink-0" /> {req.hospitalAddress}
+                        <BsGeoAltFill className="text-danger flex-shrink-0" /> {req.hospitalAddress}
                       </span>
                     </div>
 
@@ -257,7 +257,7 @@ const DonorEmergencyRequests = () => {
                     <div className="col-sm-6">
                       <span className="text-secondary d-block" style={{ fontSize: '11px' }}>Request Date &amp; Time:</span>
                       <span className="text-dark d-flex align-items-center gap-1.5">
-                        <FaCalendarAlt className="text-secondary flex-shrink-0" /> {req.createdAt ? new Date(req.createdAt).toLocaleString() : 'Recent alert'}
+                        <BsCalendarFill className="text-secondary flex-shrink-0" /> {req.createdAt ? new Date(req.createdAt).toLocaleString() : 'Recent alert'}
                       </span>
                     </div>
 
@@ -265,7 +265,7 @@ const DonorEmergencyRequests = () => {
                       <div className="col-sm-6">
                         <span className="text-secondary d-block" style={{ fontSize: '11px' }}>Hospital Contact Phone:</span>
                         <a href={`tel:${req.contactNumber}`} className="text-danger fw-bold text-decoration-none d-flex align-items-center gap-1.5">
-                          <FaPhoneAlt size={11} /> {req.contactNumber}
+                          <BsTelephoneFill size={11} /> {req.contactNumber}
                         </a>
                       </div>
                     )}
@@ -276,19 +276,19 @@ const DonorEmergencyRequests = () => {
                     {isAccepted ? (
                       <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
                         <span className="badge bg-success text-white py-2 px-3 rounded-pill fw-bold">
-                          <FaCheckCircle className="me-1" /> Accepted by You
+                          <BsCheckCircleFill className="me-1" /> Accepted by You
                         </span>
                         <Link
                           to={`/donor/screening/${req.id}`}
                           className="btn btn-blood btn-sm fw-bold px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center gap-1.5"
                         >
-                          <FaHeartbeat size={13} /> Proceed to Donation Screening <FaArrowRight size={10} />
+                          <BsHeartPulseFill size={13} /> Proceed to Donation Screening <BsArrowRight size={10} />
                         </Link>
                       </div>
                     ) : isRejected ? (
                       <div className="d-flex justify-content-between align-items-center">
                         <span className="badge bg-secondary text-white py-2 px-3 rounded-pill fw-bold">
-                          <FaTimesCircle className="me-1" /> You Rejected this Request
+                          <BsXCircleFill className="me-1" /> You Rejected this Request
                         </span>
                         <small className="text-muted">The hospital has been notified to invite another donor.</small>
                       </div>
@@ -301,7 +301,7 @@ const DonorEmergencyRequests = () => {
                             disabled={isBusy}
                             onClick={() => handleRespond(req.id, 'ACCEPT')}
                           >
-                            <FaCheckCircle size={14} />
+                            <BsCheckCircleFill size={14} />
                             {isBusy ? 'Processing...' : 'ACCEPT DONATION'}
                           </button>
                         </div>
@@ -312,7 +312,7 @@ const DonorEmergencyRequests = () => {
                             disabled={isBusy}
                             onClick={() => handleRespond(req.id, 'REJECT')}
                           >
-                            <FaTimesCircle size={14} />
+                            <BsXCircleFill size={14} />
                             {isBusy ? 'Processing...' : 'REJECT DONATION'}
                           </button>
                         </div>

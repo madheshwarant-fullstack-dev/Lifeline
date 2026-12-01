@@ -34,6 +34,7 @@ def list_requests():
         "bloodGroup": request.args.get('bloodGroup'),
         "state": request.args.get('state'),
         "city": request.args.get('city'),
+        "village": request.args.get('village'),
         "urgency": request.args.get('urgency'),
         "status": request.args.get('status'),
         "requesterId": request.args.get('requesterId')
