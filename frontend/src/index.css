@@ -756,17 +756,30 @@ textarea.form-control {
 }
 
 /* Synchronized Input Group Border on Focus */
+.input-group {
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
 .input-group:focus-within {
-  border-radius: var(--bc-radius-sm);
+  border-radius: 12px;
   box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.12);
+}
+
+.input-group:focus-within .form-control,
+.input-group:focus-within .form-select {
+  box-shadow: none !important;
 }
 
 .input-group:focus-within .input-group-text,
 .input-group:focus-within .form-control {
-  border-color: var(--bc-border-focus);
+  border-color: var(--bc-border-focus) !important;
 }
 
 .input-group-text {
+  box-sizing: border-box;
+  min-height: var(--bc-input-height);
+  padding: 0.55rem 0.85rem;
   border: 1px solid var(--bc-border);
   background-color: var(--bc-bg);
   color: var(--bc-text-secondary);
